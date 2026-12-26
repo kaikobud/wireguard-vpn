@@ -1,6 +1,6 @@
 # Part 3: Mac client
 
-[← Part 2](02-server-setup.md) · [Course home](../README.md) · [Next: Part 4, verify →](04-verify.md)
+[← Part 2](02-server-setup.md) · [Home](../README.md) · [Next: Part 4, verify →](04-verify.md)
 
 **What you'll do:** read the Mac's config file line by line, import it into the official WireGuard app, bring the tunnel up for the first time, delete the extra copies of the Mac's private key, and install a small status command on the server.
 
@@ -73,7 +73,7 @@ On macOS, the app runs WireGuard as a *Network Extension*: a system component th
 
 Two details:
 
-- **The file name becomes the tunnel's name in the app.** This course calls the tunnel `wg-vpn`, and later parts use that name in commands such as `scutil --nc stop wg-vpn`. If you choose another name, use yours there.
+- **The file name becomes the tunnel's name in the app.** This guide calls the tunnel `wg-vpn`, and later parts use that name in commands such as `scutil --nc stop wg-vpn`. If you choose another name, use yours there.
 - **`~/Downloads` on purpose:** if you use iCloud Drive's "Desktop & Documents Folders" option, files on the Desktop or in Documents are uploaded to iCloud. Your Downloads folder isn't. This file holds your private key.
 
 ### Import and activate
@@ -189,12 +189,4 @@ curl -4 -s https://ifconfig.me; echo; ssh vpn 'sudo wg-status.sh; sudo ls /etc/w
 
 [Part 4](04-verify.md) checks that the tunnel really protects you: DNS, IPv6, MTU and speed.
 
-### Self-test (answers in [answers.md](answers.md#part-3))
-
-1. Why does the Mac's config need `PersistentKeepalive`, while the server's `[Peer]` block for the Mac has none?
-2. After 3.3, the server no longer has `mac.key`. Why does the tunnel keep working, and what does the server still hold for your Mac?
-3. The Mac's config says `DNS = 1.1.1.1, 1.0.0.1`. Who can see your DNS queries while the tunnel is up? What would change if `AllowedIPs` were only `10.8.0.0/24`?
-4. You mistype one character of the server's `PublicKey` in the Mac's config. What do you see on the Mac, and what does the server see?
-5. You change the Mac's `Address` to `10.8.0.5/32` but leave the server's `AllowedIPs` at `10.8.0.2/32`. The app shows a recent handshake, yet no website loads. Why?
-
-[← Part 2](02-server-setup.md) · [Course home](../README.md) · [Next: Part 4, verify →](04-verify.md)
+[← Part 2](02-server-setup.md) · [Home](../README.md) · [Next: Part 4, verify →](04-verify.md)

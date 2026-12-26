@@ -1,6 +1,6 @@
 # Part 6: Operations
 
-[← Part 5](05-hardening.md) · [Course home](../README.md) · [Next: Part 7, troubleshooting →](07-troubleshooting.md)
+[← Part 5](05-hardening.md) · [Home](../README.md) · [Next: Part 7, troubleshooting →](07-troubleshooting.md)
 
 **What you'll do:** make the server something you can afford to lose. You'll keep an encrypted backup of every file you configured and prove it matches the live server. You'll get an email when the VPN goes down or traffic nears your plan's allowance. You'll set up a monthly and yearly routine for what automation can't see, and a plan for the bad days: a broken change, a dead server, a lost Mac.
 
@@ -79,7 +79,7 @@ Read [`server/backup.sh`](../server/backup.sh) first: it's short, and it handles
 
 **[mac]** Runs `tar` on the server (with `sudo`) over the files in the table, streams the archive through SSH straight into `age`, and writes `~/vpn-backups/wg-backup-<date>-<time>.tar.gz.age`. The folder is `700` and the file `600`. Nothing unencrypted is written anywhere. Finally it decrypts the new file in memory and lists its contents, which proves it can be read.
 
-The listing starts with `etc/wireguard/` and its files. Files that don't exist yet are skipped with a note such as `backup.sh: skipping /etc/wg-monitor.env (not on this server)`. That's normal before you've done 6.2 or Part 8, so the same script works at every stage of the course.
+The listing starts with `etc/wireguard/` and its files. Files that don't exist yet are skipped with a note such as `backup.sh: skipping /etc/wg-monitor.env (not on this server)`. That's normal before you've done 6.2 or Part 8, so the same script works at every stage of the guide.
 
 **When to run it:** after every change on the server (a peer, a firewall rule, any config file), and once a month in the routine (6.3). A backup is only as current as its date.
 
@@ -518,12 +518,4 @@ Prove it from your Mac:
 
 [Part 7](07-troubleshooting.md) is the reference for when something does break: a symptom table, the diagnostic tools, and two failures you simulate safely to see what they look like.
 
-### Self-test (answers in [answers.md](answers.md#part-6))
-
-1. You rebuild the server on a new IP from your backup. Your Mac connects after you edit only `Endpoint`. Which restored files made that possible, and why would restoring them be wrong after a compromise?
-2. Why does the server push a ping to Healthchecks.io instead of Healthchecks probing UDP 51820 from outside?
-3. Your plan counts outbound traffic only. You download 10 GB through the VPN. Roughly how much outbound traffic does the provider see, and why is it not 0?
-4. Why does the monthly full upgrade run as a `systemd-run` job instead of directly in your SSH session?
-5. Your Mac is stolen while unlocked. Part 5 says the server key never lived on the Mac. Why do you rotate it anyway once you keep backups as in 6.1?
-
-[← Part 5](05-hardening.md) · [Course home](../README.md) · [Next: Part 7, troubleshooting →](07-troubleshooting.md)
+[← Part 5](05-hardening.md) · [Home](../README.md) · [Next: Part 7, troubleshooting →](07-troubleshooting.md)

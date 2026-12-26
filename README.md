@@ -1,6 +1,6 @@
 # Build your own WireGuard VPN, from first principles
 
-A hands-on course: rent a small Linux server, set up WireGuard on it by hand, use it from your Mac, then harden it, back it up, monitor it and add ad blocking. Each step explains *why* it's there, so you finish with a working VPN and an understanding of how it works.
+A hands-on guide: rent a small Linux server, set up WireGuard on it by hand, use it from your Mac, then harden it, back it up, monitor it and add ad blocking. Each step explains *why* it's there, so you finish with a working VPN and an understanding of how it works.
 
 **Written for:** software engineers and other technical people who are comfortable in a terminal (SSH, editing files, basic Linux) but aren't networking specialists. Linux basics are skipped. Networking concepts (NAT, routing, DNS, MTU, firewalls, the WireGuard handshake) are explained properly.
 
@@ -9,7 +9,7 @@ A hands-on course: rent a small Linux server, set up WireGuard on it by hand, us
 ## What you'll build
 
 - **A WireGuard server on your own VPS**, configured by hand: no install scripts, no web UI. Every line of the config is explained.
-- **A full tunnel for your Mac**: all IPv4 traffic and DNS go through the server, and the course shows how to check there are no DNS or IPv6 leaks.
+- **A full tunnel for your Mac**: all IPv4 traffic and DNS go through the server, and the guide shows how to check there are no DNS or IPv6 leaks.
 - **A minimal attack surface**: the only port open to the internet is WireGuard's UDP port. SSH accepts keys only and is reachable only through the tunnel.
 - **Hardening**: fail2ban, automatic security updates, and a forwarding rule that stops tunnel traffic from reaching private networks at your provider.
 - **Operations**: encrypted backups (with `age`) plus a restore drill, an alert by email when the VPN goes down or traffic nears your plan's allowance, and a monthly maintenance routine.
@@ -67,7 +67,7 @@ Your Mac encrypts each packet and sends it to the server inside a UDP datagram. 
 | WireGuard app for macOS | Free |
 | Healthchecks.io | The free tier is enough (optional) |
 
-Cherry Servers is named only because that's what this course was tested on. It isn't a requirement or a recommendation, and nothing here is an affiliate link.
+Cherry Servers is named only because that's what this guide was tested on. It isn't a requirement or a recommendation, and nothing here is an affiliate link.
 
 ## Tested on
 
@@ -99,11 +99,10 @@ Measured numbers in the parts (latency, throughput, MTU) come from this setup. T
 | 7. [Troubleshooting](docs/07-troubleshooting.md) | Symptom → cause → fix table, diagnostic toolkit, two safe simulated failures, MTU and blocked ports | Reference (30 min for the simulations) |
 | 8. [AdGuard Home](docs/08-adguard-home.md) | Ad and tracker blocking for the tunnel, bound to the tunnel address, DNS over HTTPS upstream | About 1 h |
 | 9. [Next steps](docs/09-next-steps.md) | Pointers: obfuscated protocols for networks that block VPNs, mesh VPNs | 10 min |
-| [Self-test answers](docs/answers.md) | Answers to every part's self-test questions | |
 
 The times are rough. Altogether, plan on 5–7 hours of hands-on work plus the reading.
 
-Each part starts with **what you'll do, how long it takes and what you need**, and ends with a **Checkpoint** (what works now, and a command that proves it) and **3–5 self-test questions**.
+Each part starts with **what you'll do, how long it takes and what you need**, and the hands-on parts end with a **Checkpoint**: what works now, and a command that proves it.
 
 ### Suggested path
 
@@ -118,7 +117,7 @@ Each part starts with **what you'll do, how long it takes and what you need**, a
 ```
 wireguard-vpn/
 ├── README.md          this file
-├── docs/              the course: Parts 1–9 and the self-test answers
+├── docs/              the guide: Parts 1–9
 ├── server/            the example configs and scripts the parts use
 │   ├── wg0.conf.example                 annotated server config
 │   ├── client-full-tunnel.conf.example  annotated Mac client config
@@ -135,7 +134,7 @@ Get a copy on your Mac:
 git clone https://github.com/kaikobud/wireguard-vpn.git
 ```
 
-**[mac]** Downloads the course and its scripts. The parts tell you when to copy a script to the server.
+**[mac]** Downloads the guide and its scripts. The parts tell you when to copy a script to the server.
 
 ## Conventions
 
@@ -166,7 +165,7 @@ A placeholder that is used in only one step is explained in that step.
 
 ### Things that may have changed
 
-The course was tested in December 2026. These are the areas most likely to drift:
+This guide was tested in December 2026. These are the areas most likely to drift:
 
 | Area | What may differ | What to do |
 |---|---|---|
@@ -182,7 +181,7 @@ If your screen doesn't match a step, look at what the step is *for* (each sectio
 ## Disclaimer
 
 - **Laws and terms differ.** Rules about running and using VPNs differ by country, and providers have their own terms of service. Check what applies to you: you're responsible for following those rules.
-- **No warranty.** You run these commands on your own server at your own risk. The course arms a rollback before every risky change and explains how to get back in if you lock yourself out, but read each step before running it.
+- **No warranty.** You run these commands on your own server at your own risk. The guide arms a rollback before every risky change and explains how to get back in if you lock yourself out, but read each step before running it.
 - **Not an anonymity tool.** A VPS is rented in your name and its IP points back to that account. See [Part 1.6](docs/01-how-vpns-work.md#16-what-a-self-hosted-vpn-does-and-doesnt-protect-you-from).
 
 ## About the author

@@ -1,6 +1,6 @@
 # Part 2: Server setup
 
-[← Part 1](01-how-vpns-work.md) · [Course home](../README.md) · [Next: Part 3, Mac client →](03-mac-client.md)
+[← Part 1](01-how-vpns-work.md) · [Home](../README.md) · [Next: Part 3, Mac client →](03-mac-client.md)
 
 **What you'll do:** rent a small Ubuntu 24.04 VPS, log in with an SSH key, write a firewall that opens exactly one UDP port to the internet (plus SSH, until Part 5), and configure WireGuard by hand. At the end the server is running with your Mac as its first peer, and the Mac's config file is ready to import in Part 3.
 
@@ -27,7 +27,7 @@ WireGuard needs very little: one vCPU and 512 MB–1 GB of RAM serve a handful o
 
 | Requirement | Why it matters | How to check |
 |---|---|---|
-| **Ubuntu 24.04** image | The commands in this course were tested on it. Other distributions work, but package names and defaults differ. | The OS list when ordering |
+| **Ubuntu 24.04** image | The commands in this guide were tested on it. Other distributions work, but package names and defaults differ. | The OS list when ordering |
 | **A public IPv4 address** | Your Mac needs a fixed address to send its UDP packets to. IPv6 isn't needed. | Plan description; usually included |
 | **KVM virtualization** (or another full VM) | WireGuard runs in the Linux kernel. Container-based plans (OpenVZ, LXC) share the host's kernel and often can't load the module. | Plan page; after login, `systemd-detect-virt` |
 | **Inbound UDP allowed** | WireGuard is UDP-only. A few providers filter or rate-limit UDP. | Terms of service, support docs |
@@ -37,7 +37,7 @@ WireGuard needs very little: one vCPU and 512 MB–1 GB of RAM serve a handful o
 
 **Location.** Pick the region closest to you *in network terms*: lower round-trip time matters more for everyday browsing than raw bandwidth. Many providers publish a test IP or "looking glass" per region: `ping` it from your Mac and compare. Your traffic will appear to come from that country, which affects which content and prices websites show you.
 
-**Tested on:** a Cherry Servers "Cloud VPS 1 (Gen 2)" in Singapore (1 vCore, 1 GB RAM, KVM, public IPv4, 1 TB of traffic listed), about $3.21/month in December 2026. That's simply what this course was tested on, not a recommendation. Plan names and prices change, so check your provider's plan page.
+**Tested on:** a Cherry Servers "Cloud VPS 1 (Gen 2)" in Singapore (1 vCore, 1 GB RAM, KVM, public IPv4, 1 TB of traffic listed), about $3.21/month in December 2026. That's simply what this guide was tested on, not a recommendation. Plan names and prices change, so check your provider's plan page.
 
 ---
 
@@ -51,7 +51,7 @@ ssh-keygen -t ed25519 -f ~/.ssh/vpn_ed25519 -C "wireguard-vpn"
 
 **[mac]** Creates an Ed25519 key pair: `~/.ssh/vpn_ed25519` (private, stays on your Mac) and `~/.ssh/vpn_ed25519.pub` (public, goes to the server). The `-C` text is just a label.
 
-`ssh-keygen` asks for a **passphrase**. With one, a stolen copy of the key file is useless without it. Without one, the key relies on your Mac's disk encryption (FileVault) and login password. Either choice works for this course. [Part 5.6](05-hardening.md#56-keys-safe-storage-and-rotation) discusses the trade-off. If you set a passphrase, macOS can remember it in the Keychain (see the SSH config in 2.4).
+`ssh-keygen` asks for a **passphrase**. With one, a stolen copy of the key file is useless without it. Without one, the key relies on your Mac's disk encryption (FileVault) and login password. Either choice works for this guide. [Part 5.6](05-hardening.md#56-keys-safe-storage-and-rotation) discusses the trade-off. If you set a passphrase, macOS can remember it in the Keychain (see the SSH config in 2.4).
 
 ```bash
 pbcopy < ~/.ssh/vpn_ed25519.pub
@@ -69,7 +69,7 @@ The order form differs per provider, but the decisions are the same:
 2. **Region:** the one you picked in 2.1.
 3. **Plan:** the smallest that meets 2.1. You can usually resize later.
 4. **SSH key:** paste the public key from 2.2. Most providers install it for `root` (some for a default user such as `ubuntu`). On the reference setup, the key added at order time was installed for `root`.
-5. **Extras:** you don't need backups, a managed firewall, monitoring add-ons or extra IPs. The course covers those itself.
+5. **Extras:** you don't need backups, a managed firewall, monitoring add-ons or extra IPs. This guide covers those itself.
 
 When the server is running, note its **public IPv4 address** from the portal. That's your `<SERVER_PUBLIC_IP>` from now on.
 
@@ -83,7 +83,7 @@ When the server is running, note its **public IPv4 address** from the portal. Th
 
 ### Two SSH aliases
 
-You'll reach the server two ways during the course:
+You'll reach the server two ways in this guide:
 
 | Alias | Connects to | Used |
 |---|---|---|
@@ -131,7 +131,7 @@ That first-connection question is **trust on first use**. If an attacker sat bet
 
 ### A note on `sudo`
 
-Server commands in this course start with `sudo`. If you're logged in as root, as on the reference setup, `sudo` simply runs the command. If you're a normal user with sudo rights, it's required. One trap: in `sudo cmd > /etc/file`, the redirection runs in *your* shell, not as root, so it fails for a normal user. The course writes root-owned files with `sudo tee` or `sudo sh -c '...'` for that reason.
+Server commands in this guide start with `sudo`. If you're logged in as root, as on the reference setup, `sudo` simply runs the command. If you're a normal user with sudo rights, it's required. One trap: in `sudo cmd > /etc/file`, the redirection runs in *your* shell, not as root, so it fails for a normal user. The guide writes root-owned files with `sudo tee` or `sudo sh -c '...'` for that reason.
 
 ### Check the basics
 
@@ -169,7 +169,7 @@ ip -br addr
 
 **[server]** Lists every interface and its addresses in one line each.
 
-You'll see one of two layouts, and the course works with both:
+You'll see one of two layouts, and the guide works with both:
 
 - **The public IP is on `<WAN_IF>` itself** (the reference setup: `eth0` holds `<SERVER_PUBLIC_IP>/32`). The default route then often looks like `default via 192.168.0.1 dev eth0 onlink`: with a `/32` address there's no local subnet the gateway could belong to, so `onlink` tells the kernel "send to this gateway through `eth0` anyway".
 - **A private address is on `<WAN_IF>`** (e.g. `10.0.0.57`), and the provider's network translates it 1:1 to your public IP outside the VM. Large clouds work this way. The server never sees its public IP on any interface, and its NAT rule produces the private address, which the provider then maps to the public one.
@@ -239,7 +239,7 @@ Two kinds of rules, two homes:
 | INPUT and the final FORWARD REJECT | `/etc/iptables/rules.v4` and `rules.v6`, loaded at boot | They belong to the server, whether or not WireGuard is running. |
 | WireGuard's FORWARD accepts and NAT | `PostUp`/`PostDown` in `wg0.conf` (2.7) | They only make sense while `wg0` exists, so they're created and removed with it. |
 
-**One frontend only.** Ubuntu ships `ufw`, a friendlier frontend to the same kernel firewall. Two tools managing one ruleset overwrite each other, so this course uses plain `iptables` files and no `ufw`. (On Ubuntu 24.04, `iptables` is the nftables-backed variant. That's fine, and fail2ban's own nftables table in Part 5.3 lives alongside it without conflict.)
+**One frontend only.** Ubuntu ships `ufw`, a friendlier frontend to the same kernel firewall. Two tools managing one ruleset overwrite each other, so this guide uses plain `iptables` files and no `ufw`. (On Ubuntu 24.04, `iptables` is the nftables-backed variant. That's fine, and fail2ban's own nftables table in Part 5.3 lives alongside it without conflict.)
 
 ### Look first
 
@@ -319,7 +319,7 @@ sudo sh -c 'iptables-restore --test < /etc/iptables/rules.v4 && ip6tables-restor
 
 ### Apply them with a safety net
 
-Here's the habit the rest of the course depends on: **before any firewall change, arm an automatic rollback.** If the new rules lock you out, the rollback restores the old ones a few minutes later, without you.
+Here's the habit the rest of the guide depends on: **before any firewall change, arm an automatic rollback.** If the new rules lock you out, the rollback restores the old ones a few minutes later, without you.
 
 ```bash
 sudo systemd-run --unit=fw-revert --on-active=5min sh -c 'cp /etc/iptables/rules.v4.orig /etc/iptables/rules.v4; cp /etc/iptables/rules.v6.orig /etc/iptables/rules.v6; iptables-restore < /etc/iptables/rules.v4; ip6tables-restore < /etc/iptables/rules.v6'
@@ -617,12 +617,4 @@ sudo tcpdump -ni any udp port 51820
 
 **[server]** Prints every WireGuard packet arriving or leaving. Packets arriving means any cloud firewall lets them through; nothing at all points at a cloud firewall or the Mac's side. Stop it with Ctrl-C.
 
-### Self-test (answers in [answers.md](answers.md#part-2))
-
-1. The Mac gets no handshake. In case A, `tcpdump` on the server shows nothing arriving. In case B, it shows the Mac's packets arriving and ICMP errors going back. Which firewall is responsible in each case?
-2. Why do the FORWARD and NAT rules live in `PostUp`/`PostDown` rather than in `rules.v4`, and what goes wrong if you run `netfilter-persistent save` while `wg0` is up?
-3. You change the interface name in the MASQUERADE `PostUp` and `PostDown` lines of `wg0.conf`, then run `systemctl restart wg-quick@wg0`. Afterwards there are two MASQUERADE rules. Why, and what order of steps avoids it?
-4. Why does the server's `[Peer]` block have no `Endpoint`, and how does the server know where to send packets for the Mac?
-5. Your server's network card has MTU 1500, so `wg-quick` would choose 1420 anyway. Why set `MTU = 1420` explicitly, and what goes wrong on a provider whose internal network uses 9000-byte frames?
-
-[← Part 1](01-how-vpns-work.md) · [Course home](../README.md) · [Next: Part 3, Mac client →](03-mac-client.md)
+[← Part 1](01-how-vpns-work.md) · [Home](../README.md) · [Next: Part 3, Mac client →](03-mac-client.md)

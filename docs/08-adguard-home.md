@@ -1,6 +1,6 @@
 # Part 8: AdGuard Home
 
-[← Part 7](07-troubleshooting.md) · [Course home](../README.md) · [Next: Part 9, next steps →](09-next-steps.md)
+[← Part 7](07-troubleshooting.md) · [Home](../README.md) · [Next: Part 9, next steps →](09-next-steps.md)
 
 **What you'll do:** run your own DNS resolver on the server. It refuses to resolve ad, tracker and malware domains, and forwards everything else to its upstream resolver over DNS over HTTPS. It listens only on the tunnel address, so the internet can't use it. Then you point your Mac at it, prove that no plain DNS leaves the server, and add it to your monitoring, backups and maintenance.
 
@@ -415,12 +415,4 @@ dig example.org | grep SERVER; dig +short doubleclick.net; ssh vpn 'systemctl is
 
 **[mac, tunnel on]** Should print `SERVER: 10.8.0.1#53(10.8.0.1)`, `0.0.0.0`, `active`, `3` (sockets on the tunnel address), `0` (sockets anywhere else) and `1` (one MASQUERADE).
 
-### Self-test (answers in [answers.md](answers.md#part-8))
-
-1. Why bind AdGuard Home to `10.8.0.1`, and what boot-order problem does that create? Why is `Wants=` + `After=` enough, without `BindsTo=`?
-2. The DNS leak test shows only Cloudflare. Does that prove AdGuard Home talks to Cloudflare over DNS over HTTPS? How do you check, and which plain port-53 traffic is still expected?
-3. The firewall rules for DNS use `-i wg0 -d 10.8.0.1/32` and open TCP 53 as well as UDP 53. What does each part add?
-4. You ran `./AdGuardHome -s install` from the download directory, then deleted it. What happens, and why?
-5. Why not use `DNS = 10.8.0.1, 1.1.1.1` so the Mac has a backup resolver? What do you do instead when AdGuard Home is down?
-
-[← Part 7](07-troubleshooting.md) · [Course home](../README.md) · [Next: Part 9, next steps →](09-next-steps.md)
+[← Part 7](07-troubleshooting.md) · [Home](../README.md) · [Next: Part 9, next steps →](09-next-steps.md)

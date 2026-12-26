@@ -1,6 +1,6 @@
 # Part 4: Verify it works
 
-[← Part 3](03-mac-client.md) · [Course home](../README.md) · [Next: Part 5, hardening →](05-hardening.md)
+[← Part 3](03-mac-client.md) · [Home](../README.md) · [Next: Part 5, hardening →](05-hardening.md)
 
 "It connects" isn't the same as "it protects me". This part proves each claim with a command or a test site, and records numbers you can compare against later, when something feels slow.
 
@@ -379,12 +379,4 @@ curl -4 -s https://ifconfig.me; echo; dig @1.1.1.1 whoami.cloudflare ch txt +sho
 
 This is a good place to stop for the day: you have a working, verified VPN. [Part 5](05-hardening.md) changes how you reach the server over SSH, so start it with fresh eyes.
 
-### Self-test (answers in [answers.md](answers.md#part-4))
-
-1. `curl -4 https://ifconfig.me` shows your server's IP, but dnsleaktest.com lists your ISP's resolvers. Give two possible causes.
-2. With the tunnel up, `route -n get <SERVER_PUBLIC_IP>` shows `utun`. Why don't WireGuard's own encrypted packets loop back into the tunnel, and what does this mean for an `ssh` to the server's public IP?
-3. What does `dig +short whoami.akamai.net` tell you, and why is it useful for leak testing?
-4. To run iperf3 through the tunnel, you added an iptables rule on the server, but changed nothing in your provider's cloud firewall (if it has one). Why wasn't a cloud firewall change needed?
-5. iperf3 through the tunnel measures 80 Mbit/s and a speed test without the VPN 90 Mbit/s, but some websites feel much slower with the VPN on. What's the likely explanation?
-
-[← Part 3](03-mac-client.md) · [Course home](../README.md) · [Next: Part 5, hardening →](05-hardening.md)
+[← Part 3](03-mac-client.md) · [Home](../README.md) · [Next: Part 5, hardening →](05-hardening.md)

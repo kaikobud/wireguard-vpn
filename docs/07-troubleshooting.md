@@ -1,6 +1,6 @@
 # Part 7: Troubleshooting
 
-[← Part 6](06-operations.md) · [Course home](../README.md) · [Next: Part 8, AdGuard Home →](08-adguard-home.md)
+[← Part 6](06-operations.md) · [Home](../README.md) · [Next: Part 8, AdGuard Home →](08-adguard-home.md)
 
 **What you'll do:** learn to place any "the VPN doesn't work" on one layer within a few commands. You'll get a symptom table, the diagnostic tools, and the two traps that make captures misleading. Then you'll break your own VPN twice on purpose, each time with an automatic undo, so you know what those failures look like before you meet them for real. The last two sections cover MTU problems and networks that block WireGuard's port.
 
@@ -543,12 +543,4 @@ ssh vpn 'sudo iptables -S INPUT | grep -c DROP; sudo iptables -t nat -S POSTROUT
 
 [Part 8](08-adguard-home.md) adds a DNS resolver with ad and tracker blocking on the server. It's the first service that listens on the tunnel address, so from then on the DNS row in 7.2 points at your own server.
 
-### Self-test (answers in [answers.md](answers.md#part-7))
-
-1. The server's `tcpdump` shows 148-byte packets arriving from the Mac every 5 seconds and nothing going back. List the likely causes, and say how you'd tell them apart.
-2. Handshake OK, `ping 10.8.0.1` OK, `ping 1.1.1.1` fails. `tcpdump -ni <WAN_IF> icmp` on the server shows echo requests leaving with source `10.8.0.2`. What's missing, and why can't a reply come back?
-3. Large downloads stall while search pages load fine. Why, and what do you change first?
-4. In simulation 2, the capture shows 148 bytes **out** and 92 bytes **in**, repeating. Why did the server start the handshakes, and why didn't the Mac's responses complete them? What would the reverse pattern, 148 in and 92 out, mean?
-5. You put back a MASQUERADE rule that had gone missing. New pages load at once, but a `ping 1.1.1.1` you started while the rule was missing still gets no replies, however long you wait. Stop it and start it again, and it works. Why? And why did another ping, started before the rule disappeared, keep working the whole time?
-
-[← Part 6](06-operations.md) · [Course home](../README.md) · [Next: Part 8, AdGuard Home →](08-adguard-home.md)
+[← Part 6](06-operations.md) · [Home](../README.md) · [Next: Part 8, AdGuard Home →](08-adguard-home.md)

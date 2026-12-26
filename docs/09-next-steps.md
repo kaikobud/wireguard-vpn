@@ -1,6 +1,6 @@
 # Part 9: Next steps
 
-[← Part 8](08-adguard-home.md) · [Course home](../README.md) · [Self-test answers →](answers.md)
+[← Part 8](08-adguard-home.md) · [Home](../README.md)
 
 **What you'll do:** get a short overview of two directions to go from here: protocols that get through networks that block WireGuard, and mesh VPNs with a central control plane. Each one gets a paragraph or two on what it is, how it relates to the server you built, and where its official docs are.
 
@@ -8,7 +8,7 @@
 
 **You need:** nothing new. It helps to have finished Parts 1–6.
 
-> **Pointers only, not tested on the reference setup.** None of these tools were installed while this course was tested. They move fast: names, parameters and recommended apps change. When you set one up, **follow its official docs**, not this summary.
+> **Pointers only, not tested on the reference setup.** None of these tools were installed while this guide was tested. They move fast: names, parameters and recommended apps change. When you set one up, **follow its official docs**, not this summary.
 
 One thing left out on purpose: install scripts and web UIs that set up WireGuard for you (such as a one-file install script, or wg-easy in Docker). They automate what Part 2 did by hand. Now that you know what each line does, you can read what they configure and decide whether you trust it.
 
@@ -77,13 +77,13 @@ Your setup is **hub and spoke**: every device talks to one server, keys are mana
 
 **The easiest experiment:** install Tailscale on your VPS and your Mac, and advertise the VPS as an exit node (check Tailscale's docs for the current command and the approval step in its admin console). You get the same result as your setup, your traffic leaving from the VPS's IP, without any open inbound port: Tailscale reaches the server through NAT traversal and relays. With only one Mac, that's all it repeats. The mesh starts to pay off with several devices or several people. The trade-off: you depend on a third party's control plane, unless you run Headscale or NetBird yourself, and then you operate, update and back up that control plane too. Free personal plans exist; their limits change, so check current pricing.
 
-**Interview angle:** "How would you give 200 engineers VPN access?" A strong answer explains what a control plane adds to bare WireGuard: identity instead of anonymous key files, automatic key distribution and rotation, coordination for NAT traversal, central access policy, and audit logs. Then it explains why the data plane can stay plain WireGuard.
+**At scale:** if you had to give 200 engineers VPN access, a control plane is what you'd add to bare WireGuard: identity instead of anonymous key files, automatic key distribution and rotation, coordination for NAT traversal, central access policy, and audit logs. The data plane can stay plain WireGuard.
 
 ---
 
 ## Checkpoint
 
-You've finished the course. You built a WireGuard server by hand, connected your Mac to it, verified there are no leaks, hardened it, backed it up, monitored it, practised failures and added your own DNS resolver. You also know which tools to reach for when a network blocks WireGuard, and what a mesh control plane would add.
+That's the whole setup. You built a WireGuard server by hand, connected your Mac to it, verified there are no leaks, hardened it, backed it up, monitored it, practised failures and added your own DNS resolver. You also know which tools to reach for when a network blocks WireGuard, and what a mesh control plane would add.
 
 Prove the whole setup is healthy:
 
@@ -93,11 +93,4 @@ Prove the whole setup is healthy:
 
 **[mac, tunnel on, from the repository folder]** Runs the read-only health report from [6.3](06-operations.md#monthly-about-15-minutes). It should end with `== 0 warning(s)`. Keep running it monthly: that, the routine in 6.3 and a fresh backup after every change are what keep this VPN working for years.
 
-### Self-test (answers in [answers.md](answers.md#part-9))
-
-1. A network blocks your WireGuard on every port, but other UDP traffic works. Which tool would you try first, and why not Xray?
-2. You moved WireGuard to UDP 443. It works on one network but not on another that uses deep packet inspection. Why?
-3. What does a Tailscale-style control plane add on top of plain WireGuard?
-4. What do you gain by running Headscale instead of using Tailscale's hosted control plane, and what do you take on?
-
-[← Part 8](08-adguard-home.md) · [Course home](../README.md) · [Self-test answers →](answers.md)
+[← Part 8](08-adguard-home.md) · [Home](../README.md)

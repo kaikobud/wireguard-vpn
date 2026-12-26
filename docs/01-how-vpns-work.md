@@ -1,6 +1,6 @@
 # Part 1: How VPNs work
 
-[Course home](../README.md) · [Next: Part 2, server setup →](02-server-setup.md)
+[Home](../README.md) · [Next: Part 2, server setup →](02-server-setup.md)
 
 **What you'll do:** build a mental model of what a VPN does to a packet. By the end you can draw the full path of one packet from your Mac to a website, with and without the VPN, and say who can see what at each hop. Every later part relies on this vocabulary.
 
@@ -16,8 +16,8 @@
 - [1.4 How WireGuard works](#14-how-wireguard-works)
 - [1.5 Full tunnel, split tunnel, leaks and kill switches](#15-full-tunnel-split-tunnel-leaks-and-kill-switches)
 - [1.6 What a self-hosted VPN does and doesn't protect you from](#16-what-a-self-hosted-vpn-does-and-doesnt-protect-you-from)
-- [1.7 The 60-second interview answer](#17-the-60-second-interview-answer)
-- [Checkpoint](#checkpoint)
+- [1.7 Summary](#17-summary)
+- [Try it](#try-it)
 
 ---
 
@@ -212,7 +212,7 @@ What they **can** still do: block or slow down the UDP traffic (a denial of serv
 
 ### Cryptokey routing: AllowedIPs does two jobs
 
-In this course the server has a single peer, your Mac:
+In this guide the server has a single peer, your Mac:
 
 ```
 Server wg0 peer table
@@ -297,7 +297,7 @@ FULL TUNNEL  (AllowedIPs = 0.0.0.0/0, ::/0)          SPLIT TUNNEL  (AllowedIPs =
 - **Full tunnel**: hides your traffic from the local network and ISP, and all your traffic appears to come from the server. The cost: extra latency on everything.
 - **Split tunnel**: only chosen destinations use the VPN, for example just your server's private services. WireGuard splits **by IP range only**, not by app or domain name.
 
-This course builds a full tunnel.
+This guide builds a full tunnel.
 
 ### DNS leaks
 
@@ -342,25 +342,17 @@ A kill switch blocks all traffic when the tunnel is down, so nothing silently go
 
 ---
 
-## 1.7 The 60-second interview answer
+## 1.7 Summary
 
-> "A VPN creates a virtual network interface on the client. The OS routes traffic into it, and the VPN software encrypts each IP packet and wraps it in a new UDP packet addressed to the VPN server. The server decrypts it, NATs it to its own public IP and forwards it. Replies come back the same way. Anyone between client and server sees only encrypted UDP to one IP.
+> A VPN creates a virtual network interface on the client. The OS routes traffic into it, and the VPN software encrypts each IP packet and wraps it in a new UDP packet addressed to the VPN server. The server decrypts it, NATs it to its own public IP and forwards it. Replies come back the same way. Anyone between client and server sees only encrypted UDP to one IP.
 >
-> WireGuard identifies peers by Curve25519 public keys. A one-round-trip Noise handshake derives per-direction ChaCha20-Poly1305 session keys with forward secrecy, renewed every two minutes. Routing and access control are unified in *cryptokey routing*: each peer has AllowedIPs, which selects the peer for outgoing packets and filters the source address of incoming ones. It's UDP-only, silent to unauthenticated packets, roams seamlessly, and runs in the Linux kernel, so it's fast and has a small attack surface. The trade-offs: no built-in user management or obfuscation, and it's easy to fingerprint."
+> WireGuard identifies peers by Curve25519 public keys. A one-round-trip Noise handshake derives per-direction ChaCha20-Poly1305 session keys with forward secrecy, renewed every two minutes. Routing and access control are unified in *cryptokey routing*: each peer has AllowedIPs, which selects the peer for outgoing packets and filters the source address of incoming ones. It's UDP-only, silent to unauthenticated packets, roams seamlessly, and runs in the Linux kernel, so it's fast and has a small attack surface. The trade-offs: no built-in user management or obfuscation, and it's easy to fingerprint.
 
 ---
 
-## Checkpoint
+## Try it
 
-You can now:
-
-- Trace a packet from your Mac through NAT, CGNAT and DNS, and list what your ISP sees.
-- Explain encapsulation, the virtual interface, and the 60-byte overhead and its effect on MTU.
-- Explain symmetric and asymmetric crypto, Diffie–Hellman, authentication and forward secrecy.
-- Explain WireGuard peers, both jobs of AllowedIPs, the handshake, and why it's called stateless.
-- Explain DNS leaks, IPv6 leaks, kill switches, and the limits of a self-hosted VPN.
-
-To prove it, run this and explain each line of the output:
+Before you build anything, look at how your Mac routes traffic today:
 
 ```bash
 route -n get 1.1.1.1
@@ -368,12 +360,4 @@ route -n get 1.1.1.1
 
 **[mac]** Today it shows your router as the `gateway` and your Wi-Fi as the `interface`. You should be able to predict what changes once the tunnel is up (Part 4 checks your prediction).
 
-### Self-test (answers in [answers.md](answers.md#part-1))
-
-1. With HTTPS but no VPN, name three things your ISP can still learn about your browsing.
-2. Your tunnel MTU is 1420. Why not 1500?
-3. On the server, a packet decrypted with the Mac's key has the inner source address `10.8.0.50` instead of `10.8.0.2`. What happens to it, which mechanism causes that, and why does that matter for firewall rules on `wg0`?
-4. Why can't an attacker on hotel Wi-Fi impersonate your WireGuard server, even though they control the network?
-5. Your VPN is on and `curl -4 ifconfig.me` shows the server's IP, but a test site shows your home ISP's IPv6 address. What's happening, and what config change fixes it?
-
-[Course home](../README.md) · [Next: Part 2, server setup →](02-server-setup.md)
+[Home](../README.md) · [Next: Part 2, server setup →](02-server-setup.md)

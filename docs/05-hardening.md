@@ -1,6 +1,6 @@
 # Part 5: Hardening
 
-[← Part 4](04-verify.md) · [Course home](../README.md) · [Next: Part 6, operations →](06-operations.md)
+[← Part 4](04-verify.md) · [Home](../README.md) · [Next: Part 6, operations →](06-operations.md)
 
 **What you'll do:** reduce the ways into your server to two: WireGuard's UDP port, and SSH with a key, reachable only through the tunnel. Then add fail2ban, automatic security updates and a forwarding rule that keeps tunnel traffic away from your provider's private networks, and decide how you store and rotate keys.
 
@@ -83,7 +83,7 @@ EOF
 | `MaxAuthTries 3` | A client may try three keys per connection. This is why `IdentitiesOnly yes` in your SSH config ([2.4](02-server-setup.md#24-first-login-and-updates)) matters: without it, an agent holding several keys could use up the three tries before offering the right one. |
 | `X11Forwarding no` | No graphical forwarding: a feature you don't need is one less thing to go wrong. |
 
-**Root with a key, or a sudo user?** This course logs in as root with a key, because that's what the provider set up. A separate user with `sudo` and `PermitRootLogin no` adds a second barrier (the sudo password, if you require one) and a per-person audit trail. It's worth doing when several people administer a server. For a single-admin VPN with key-only login, the gain is small. The reference setup kept root with a key.
+**Root with a key, or a sudo user?** This guide logs in as root with a key, because that's what the provider set up. A separate user with `sudo` and `PermitRootLogin no` adds a second barrier (the sudo password, if you require one) and a per-person audit trail. It's worth doing when several people administer a server. For a single-admin VPN with key-only login, the gain is small. The reference setup kept root with a key.
 
 ```bash
 sudo sshd -t && echo "config OK"
@@ -131,7 +131,7 @@ Right now, TCP 22 is open to the whole internet. Bots will find it within minute
 | Allow only your home IP | `-s <YOUR_HOME_IP>/32` on the SSH rule | Home IPs often change, many are behind CGNAT (shared with strangers), and you're locked out when travelling. |
 | **SSH only through WireGuard** | Accept TCP 22 only on `wg0` | Port 22 is closed to the internet. You need the tunnel up to administer the server, so you need a recovery path. |
 
-This course uses the third. It's stronger than it looks: a packet can only arrive on `wg0` with source `10.8.0.2` if it was encrypted with your Mac's private key (cryptokey routing, [Part 1.4](01-how-vpns-work.md#14-how-wireguard-works)). So "SSH only on `wg0`" means "SSH only for holders of a WireGuard key you listed", and *then* the SSH key on top.
+This guide uses the third. It's stronger than it looks: a packet can only arrive on `wg0` with source `10.8.0.2` if it was encrypted with your Mac's private key (cryptokey routing, [Part 1.4](01-how-vpns-work.md#14-how-wireguard-works)). So "SSH only on `wg0`" means "SSH only for holders of a WireGuard key you listed", and *then* the SSH key on top.
 
 ### Step 1: Check SSH through the tunnel
 
@@ -570,7 +570,7 @@ The policy chosen for the reference setup: rotate on any of the events above, pl
 
 The order keeps you safe: the old peer keeps working until the new one is tested. And this time the Mac's private key never leaves the Mac: the app generates it.
 
-Two peers can't share an address (each `AllowedIPs` must be unique, [Part 1.4](01-how-vpns-work.md#14-how-wireguard-works)), so the new peer gets a new one, `10.8.0.3`. Nothing in this course depends on the Mac being `10.8.0.2`: the firewall matches `wg0` and fail2ban ignores the whole `10.8.0.0/24`.
+Two peers can't share an address (each `AllowedIPs` must be unique, [Part 1.4](01-how-vpns-work.md#14-how-wireguard-works)), so the new peer gets a new one, `10.8.0.3`. Nothing in this guide depends on the Mac being `10.8.0.2`: the firewall matches `wg0` and fail2ban ignores the whole `10.8.0.0/24`.
 
 **1. Create the new key pair on the Mac.** In the WireGuard app's **Manage Tunnels** window, click **+** under the tunnel list and choose **Add Empty Tunnel…**. The app generates a private key and shows the matching **Public key**. Name the tunnel `wg-vpn-new`, copy the public key, and leave the window open.
 
@@ -667,7 +667,7 @@ sudo rm /etc/wireguard/wg0.conf.bak /etc/wireguard/clients/mac.pub /etc/wireguar
 
 **[server]** Deletes the rollback copy (it holds the server's private key and the old PSK) and the old peer's files.
 
-In the app, select the old `wg-vpn` tunnel and choose **Delete Selected**. Then select `wg-vpn-new` → **Edit**, change its name to `wg-vpn`, and **Save**, so the `scutil --nc ... wg-vpn` commands in this course keep working. Finally, take a fresh backup ([Part 6.1](06-operations.md#61-encrypted-backups)) and delete the older ones: they still hold the old PSK.
+In the app, select the old `wg-vpn` tunnel and choose **Delete Selected**. Then select `wg-vpn-new` → **Edit**, change its name to `wg-vpn`, and **Save**, so the `scutil --nc ... wg-vpn` commands in this guide keep working. Finally, take a fresh backup ([Part 6.1](06-operations.md#61-encrypted-backups)) and delete the older ones: they still hold the old PSK.
 
 ### Rotating the server key
 
@@ -797,12 +797,4 @@ And with the tunnel **off** (`scutil --nc stop wg-vpn`), `nc -vz -G 5 <SERVER_PU
 
 [Part 6](06-operations.md) backs up this hardened server, monitors it and gives you a maintenance routine. Do it soon: a hardened server without a backup is one disk failure away from Part 2.
 
-### Self-test (answers in [answers.md](answers.md#part-5))
-
-1. Your provider's image ships `50-cloud-init.conf` with `PasswordAuthentication yes`. You add `99-hardening.conf` with `PasswordAuthentication no`, restart SSH, and passwords are still accepted. Why, how would you have spotted it, and what's the fix?
-2. After 5.2, an edit to `wg0.conf` breaks WireGuard, and you didn't arm a revert timer. How do you get back in, and what do you change once you're there?
-3. Why must the new REJECT line come *after* the existing PostUp lines, and why do you stop WireGuard *before* swapping in the edited `wg0.conf`?
-4. Your Mac was stolen. Which keys must change: the Mac's, the server's, or both? What if instead a backup of `/etc/wireguard` leaked?
-5. unattended-upgrades installed a new kernel, but `uname -r` still shows the old one. Why, and what decides when that changes?
-
-[← Part 4](04-verify.md) · [Course home](../README.md) · [Next: Part 6, operations →](06-operations.md)
+[← Part 4](04-verify.md) · [Home](../README.md) · [Next: Part 6, operations →](06-operations.md)
