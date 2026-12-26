@@ -132,7 +132,7 @@ wireguard-vpn/
 Get a copy on your Mac:
 
 ```bash
-git clone <GITHUB_REPO_URL> wireguard-vpn
+git clone https://github.com/kaikobud/wireguard-vpn.git
 ```
 
 **[mac]** Downloads the course and its scripts. The parts tell you when to copy a script to the server.
@@ -161,7 +161,6 @@ Placeholders look like `<THIS>`. Replace them with your own value, including the
 | `<MAC_PRESHARED_KEY>` | The optional extra symmetric key shared by the server and your Mac (Part 2) |
 | `<HEALTHCHECKS_UUID_UP>` / `<HEALTHCHECKS_UUID_TRAFFIC>` | The IDs in your two Healthchecks.io ping URLs (Part 6) |
 | `<BACKUP_FILE>` | The name of one of your encrypted backup files (Part 6) |
-| `<GITHUB_REPO_URL>` | This repository's URL |
 
 A placeholder that is used in only one step is explained in that step.
 
