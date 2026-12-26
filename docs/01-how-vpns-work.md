@@ -265,7 +265,7 @@ People call it **stateless** because that's how it behaves from the outside. The
 
 - **Roaming is free.** Move from home Wi-Fi to a phone hotspot, and the next packet from your new IP authenticates, so the server updates your endpoint. No reconnect.
 - **Fast.** The codebase is small (about 4,000 lines in the original Linux kernel module), it runs inside the kernel on Linux (no copying packets to user space), and its ciphers are fast without special hardware.
-- **Easy to spot.** Message types and sizes are fixed (148- and 92-byte handshakes), so deep packet inspection (DPI) recognises WireGuard easily. Part 9 points to tools that disguise VPN traffic.
+- **Easy to spot.** Message types and sizes are fixed (148- and 92-byte handshakes), so deep packet inspection (DPI) recognises WireGuard easily.
 
 ### Compared with OpenVPN and IPsec
 
@@ -337,7 +337,7 @@ A kill switch blocks all traffic when the tunnel is down, so nothing silently go
 | Tracking by cookies, logins or browser fingerprinting | ❌ No | A VPN changes your IP address and nothing else. |
 | Malware, phishing | ❌ No | |
 | Streaming catalogues | ⚠️ Often blocked | Datacenter IP ranges are widely flagged. Expect more CAPTCHAs, and some banking or government sites may reject foreign or datacenter IPs. Switch the VPN off for those. |
-| Networks that block VPNs | ⚠️ Partly | WireGuard is easy to recognise. See Part 9. |
+| Networks that block VPNs | ⚠️ Partly | WireGuard is easy to recognise. [Part 7.6](07-troubleshooting.md#76-networks-that-block-wireguards-port) covers networks that block its port. |
 | Laws and policies | ⚠️ Your responsibility | Rules about VPNs differ by country, and employers and providers have their own policies. Check what applies to you. |
 
 ---

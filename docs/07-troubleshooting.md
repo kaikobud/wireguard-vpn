@@ -525,7 +525,7 @@ sudo iptables -t nat -S PREROUTING && sudo iptables -t nat -S POSTROUTING | grep
 
 **3. The Mac:** while you're on that network, select `wg-vpn` → **Edit**, change the port in `Endpoint` to `<SERVER_PUBLIC_IP>:443`, and **Save**. Change it back to `51820` later. Both ports reach the same WireGuard, so nothing else changes. (A second tunnel with the same keys would work too, but it's one more copy of your private key to keep track of.)
 
-This defeats simple port filters. It does **not** defeat deep packet inspection: WireGuard's fixed message sizes and format are recognizable on any port. For networks that do that, see the obfuscated protocols in [9.1](09-next-steps.md#91-obfuscated-protocols-for-networks-that-block-vpns).
+This defeats simple port filters. It does **not** defeat deep packet inspection: WireGuard's fixed message sizes and format are recognizable on any port. Getting through networks that do that needs an obfuscated protocol, which this guide doesn't cover.
 
 ---
 

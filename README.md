@@ -98,7 +98,6 @@ Measured numbers in the parts (latency, throughput, MTU) come from this setup. T
 | 6. [Operations](docs/06-operations.md) | Encrypted backups and a restore drill, monitoring and alerts, a maintenance routine, recovery | 1–1.5 h |
 | 7. [Troubleshooting](docs/07-troubleshooting.md) | Symptom → cause → fix table, diagnostic toolkit, two safe simulated failures, MTU and blocked ports | Reference (30 min for the simulations) |
 | 8. [AdGuard Home](docs/08-adguard-home.md) | Ad and tracker blocking for the tunnel, bound to the tunnel address, DNS over HTTPS upstream | About 1 h |
-| 9. [Next steps](docs/09-next-steps.md) | Pointers: obfuscated protocols for networks that block VPNs, mesh VPNs | 10 min |
 
 The times are rough. Altogether, plan on 5–7 hours of hands-on work plus the reading.
 
@@ -117,7 +116,7 @@ Each part starts with **what you'll do, how long it takes and what you need**, a
 ```
 wireguard-vpn/
 ├── README.md          this file
-├── docs/              the guide: Parts 1–9
+├── docs/              the guide: Parts 1–8
 ├── server/            the example configs and scripts the parts use
 │   ├── wg0.conf.example                 annotated server config
 │   ├── client-full-tunnel.conf.example  annotated Mac client config
@@ -174,7 +173,6 @@ This guide was tested in December 2026. These are the areas most likely to drift
 | WireGuard app for macOS | Button and menu labels | Check the publisher is the WireGuard Development Team |
 | AdGuard Home | Setup wizard screens, config file keys | Its official docs and release notes for your version |
 | Healthchecks.io | Free-tier limits | Its pricing page |
-| Obfuscation and mesh tools (Part 9) | Names, parameters, recommended apps | Their official docs |
 
 If your screen doesn't match a step, look at what the step is *for* (each section explains it) and find the equivalent.
 

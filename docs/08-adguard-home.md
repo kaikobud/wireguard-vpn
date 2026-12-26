@@ -1,6 +1,6 @@
 # Part 8: AdGuard Home
 
-[← Part 7](07-troubleshooting.md) · [Home](../README.md) · [Next: Part 9, next steps →](09-next-steps.md)
+[← Part 7](07-troubleshooting.md) · [Home](../README.md)
 
 **What you'll do:** run your own DNS resolver on the server. It refuses to resolve ad, tracker and malware domains, and forwards everything else to its upstream resolver over DNS over HTTPS. It listens only on the tunnel address, so the internet can't use it. Then you point your Mac at it, prove that no plain DNS leaves the server, and add it to your monitoring, backups and maintenance.
 
@@ -415,4 +415,4 @@ dig example.org | grep SERVER; dig +short doubleclick.net; ssh vpn 'systemctl is
 
 **[mac, tunnel on]** Should print `SERVER: 10.8.0.1#53(10.8.0.1)`, `0.0.0.0`, `active`, `3` (sockets on the tunnel address), `0` (sockets anywhere else) and `1` (one MASQUERADE).
 
-[← Part 7](07-troubleshooting.md) · [Home](../README.md) · [Next: Part 9, next steps →](09-next-steps.md)
+[← Part 7](07-troubleshooting.md) · [Home](../README.md)
