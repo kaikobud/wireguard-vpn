@@ -1,0 +1,11 @@
+# Secrets: never commit real keys, configs or backups
+*.key
+*.psk
+*.conf
+!*.conf.example
+*.age
+wg-monitor.env
+
+# Local clutter
+.DS_Store
+.claude/

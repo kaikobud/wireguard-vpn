@@ -1,0 +1,24 @@
+#!/bin/sh
+# SPDX-License-Identifier: MIT
+# Runs on the SERVER, every 5 minutes from wg-healthcheck.timer (Part 6.2).
+# Dead-man's switch for Healthchecks.io:
+# WireGuard up -> success ping; WireGuard down -> /fail ping (alerts at once).
+# VPS down entirely -> no ping at all -> Healthchecks alerts after period + grace.
+# EXTRA_UNITS (optional, space-separated): other services the VPN depends on,
+# e.g. AdGuardHome (Part 8). Any of them not active -> /fail as well.
+# Settings: /etc/wg-monitor.env (see wg-monitor.env.example). Install: /usr/local/sbin/
+set -eu
+. "${WG_MONITOR_ENV:-/etc/wg-monitor.env}"
+WG_IF="${WG_IF:-wg0}"
+EXTRA_UNITS="${EXTRA_UNITS:-}"
+ok=1
+systemctl is-active --quiet "wg-quick@$WG_IF" && wg show "$WG_IF" >/dev/null 2>&1 || ok=0
+for u in $EXTRA_UNITS; do
+  systemctl is-active --quiet "$u" || ok=0
+done
+if [ "$ok" = 1 ]; then
+  url="$HC_UP_URL"
+else
+  url="$HC_UP_URL/fail"
+fi
+exec curl -fsS -m 10 --retry 3 -o /dev/null "$url"

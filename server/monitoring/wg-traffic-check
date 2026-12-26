@@ -1,0 +1,24 @@
+#!/bin/sh
+# SPDX-License-Identifier: MIT
+# Runs on the SERVER, hourly from wg-traffic-check.timer (Part 6.2). Needs vnstat, jq, curl.
+# This month's WAN traffic from vnStat vs the plan's allowance. Below the warning
+# threshold -> success ping; above -> /fail ping. The message is sent as the ping body
+# and shows up in the check's event log.
+# Settings: /etc/wg-monitor.env (see wg-monitor.env.example). Install: /usr/local/sbin/
+set -eu
+. "${WG_MONITOR_ENV:-/etc/wg-monitor.env}"
+IFACE="${WAN_IF:-eth0}"
+case "${TRAFFIC_COUNT:-tx}" in
+  tx)   expr='.tx' ;;
+  both) expr='(.rx + .tx)' ;;
+  *)    echo "TRAFFIC_COUNT must be tx or both" >&2; exit 2 ;;
+esac
+# vnStat months follow the server's local time (UTC after Part 5.4) and MonthRotate in vnstat.conf.
+bytes=$(vnstat -i "$IFACE" --json m | jq --argjson y "$(date +%Y)" --argjson m "$(date +%-m)" \
+  "[.interfaces[0].traffic.month[] | select(.date.year == \$y and .date.month == \$m) | $expr] | add // 0")
+cap=$((TRAFFIC_CAP_GB * 1000000000))
+pct=$((bytes * 100 / cap))
+msg="$IFACE ${TRAFFIC_COUNT:-tx} this month: $(numfmt --to=si --suffix=B "$bytes") = ${pct}% of ${TRAFFIC_CAP_GB} GB (warn at ${TRAFFIC_WARN_PCT}%)"
+echo "$msg"
+if [ "$pct" -ge "$TRAFFIC_WARN_PCT" ]; then url="$HC_TRAFFIC_URL/fail"; else url="$HC_TRAFFIC_URL"; fi
+exec curl -fsS -m 10 --retry 3 -o /dev/null --data-raw "$msg" "$url"

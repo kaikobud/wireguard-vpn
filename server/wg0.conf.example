@@ -1,0 +1,42 @@
+# /etc/wireguard/wg0.conf on the SERVER: the finished file, after Part 5.5.
+# SPDX-License-Identifier: MIT
+# Annotated example only: Part 2.7 writes this file for you (without the Part 5.5 lines),
+# and explains every line in "Every line explained".
+# Replace the <...> placeholders. Permissions must be 600, owner root.
+# <WAN_IF>: the internet-facing interface,  ip -o -4 route show to default | awk '{print $5}'
+# Never edit and then "systemctl restart wg-quick@wg0": use stop -> swap -> start (Part 5.5).
+
+[Interface]
+# The server's address INSIDE the tunnel. /24 = the whole tunnel network 10.8.0.0-10.8.0.255.
+Address = 10.8.0.1/24
+# UDP port WireGuard listens on. Must match the OS firewall (rules.v4/rules.v6) and any cloud firewall.
+ListenPort = 51820
+# The server's private key (contents of /etc/wireguard/server.key).
+PrivateKey = <SERVER_PRIVATE_KEY>
+# Set explicitly so it doesn't depend on the NIC's MTU (on a 9000-byte NIC wg-quick would pick 8920).
+MTU = 1420
+# Allow forwarding: tunnel -> internet, and replies internet -> tunnel.
+# -I FORWARD 1 inserts ABOVE the final "REJECT everything" rule from rules.v4.
+PostUp = iptables -I FORWARD 1 -i %i -o <WAN_IF> -j ACCEPT
+PostUp = iptables -I FORWARD 1 -i <WAN_IF> -o %i -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT
+# NAT: rewrite the source of tunnel traffic to the server's own address on the way out.
+PostUp = iptables -t nat -A POSTROUTING -s 10.8.0.0/24 -o <WAN_IF> -j MASQUERADE
+# Part 5.5: refuse private, CGNAT and link-local destinations from the tunnel. Inserted last,
+# so it sits above the ACCEPT. No -o: it covers every interface the packet could leave by.
+PostUp = iptables -I FORWARD 1 -i %i -d 10.0.0.0/8,172.16.0.0/12,192.168.0.0/16,100.64.0.0/10,169.254.0.0/16 -j REJECT --reject-with icmp-admin-prohibited
+# Exactly undo the PostUp rules when the interface goes down (-D = delete).
+PostDown = iptables -D FORWARD -i %i -o <WAN_IF> -j ACCEPT
+PostDown = iptables -D FORWARD -i <WAN_IF> -o %i -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT
+PostDown = iptables -t nat -D POSTROUTING -s 10.8.0.0/24 -o <WAN_IF> -j MASQUERADE
+PostDown = iptables -D FORWARD -i %i -d 10.0.0.0/8,172.16.0.0/12,192.168.0.0/16,100.64.0.0/10,169.254.0.0/16 -j REJECT --reject-with icmp-admin-prohibited
+
+# The comment names the peer for wg-status.sh (Part 3.4). One [Peer] block per device.
+### Client mac
+[Peer]
+# The Mac's public key (/etc/wireguard/clients/mac.pub).
+PublicKey = <MAC_PUBLIC_KEY>
+# Optional extra symmetric key, shared with the Mac only (/etc/wireguard/clients/mac.psk).
+PresharedKey = <MAC_PRESHARED_KEY>
+# Cryptokey routing: the only inner source address accepted from this key, and the only
+# destination routed to it. No Endpoint: the server learns it from the Mac's packets.
+AllowedIPs = 10.8.0.2/32

@@ -1,0 +1,10 @@
+# Part 6.2: starts wg-traffic-check.service hourly. Enable the timer, not the service.
+[Unit]
+Description=Hourly: WAN traffic vs cap
+
+[Timer]
+OnCalendar=hourly
+RandomizedDelaySec=5min
+
+[Install]
+WantedBy=timers.target

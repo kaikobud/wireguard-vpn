@@ -1,0 +1,10 @@
+# Part 6.2: starts wg-healthcheck.service every 5 minutes. Enable the timer, not the service.
+[Unit]
+Description=Every 5 minutes: WireGuard healthcheck ping
+
+[Timer]
+OnCalendar=*:0/5
+AccuracySec=15s
+
+[Install]
+WantedBy=timers.target

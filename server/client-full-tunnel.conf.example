@@ -1,0 +1,26 @@
+# Mac client config: FULL TUNNEL (all IPv4 and IPv6 traffic goes through the VPN).
+# SPDX-License-Identifier: MIT
+# Annotated example only: Part 2.7 (Step 6) builds the real file on the server, Part 3.1
+# explains every line, and Part 3.2 imports it into the WireGuard app on the Mac.
+# The real file holds the Mac's private key: never commit it, never reuse it on another device.
+
+[Interface]
+# The Mac's private key.
+PrivateKey = <MAC_PRIVATE_KEY>
+# The Mac's tunnel address. Must equal the AllowedIPs the server lists for this peer.
+Address = 10.8.0.2/32
+# DNS resolvers to use while connected. They are reached THROUGH the tunnel.
+# After Part 8 (AdGuard Home on the server), this becomes:  DNS = 10.8.0.1
+DNS = 1.1.1.1, 1.0.0.1
+
+[Peer]
+# The server's public key (from /etc/wireguard/server.pub).
+PublicKey = <SERVER_PUBLIC_KEY>
+# Optional extra symmetric key shared with the server for this peer only.
+PresharedKey = <MAC_PRESHARED_KEY>
+# Where to send the encrypted UDP packets.
+Endpoint = <SERVER_PUBLIC_IP>:51820
+# Route everything into the tunnel. ::/0 also captures IPv6 so it can't leak around the tunnel.
+AllowedIPs = 0.0.0.0/0, ::/0
+# Send a keepalive every 25 s so NAT and CGNAT boxes keep the UDP mapping open.
+PersistentKeepalive = 25
