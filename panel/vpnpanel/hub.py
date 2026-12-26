@@ -34,6 +34,7 @@ from . import adguard, config, healthchecks, monthly, parsers, serverfacts
 from .serverfacts import Envelope
 from .sources import Source
 
+MIN_RATE_DT_S = 0.5   # shortest interval a throughput rate is computed over
 HISTORY = 60          # points per sparkline: 60 x 2 s = the last 2 minutes
 TIERS = ("live", "status", "slow")
 INTERVAL = {"live": config.SLOW_INTERVAL_S, "status": config.STATUS_INTERVAL_S, "slow": config.SLOW_TIER_INTERVAL_S}
@@ -171,6 +172,7 @@ class Hub:
     def _loop(self, tick: Callable[[], None], intervals: dict[str, float], wake: threading.Event) -> None:
         while True:
             mode = self._wait_for_subscribers()
+            wake.clear()                            # a wake that came in while idle is answered by this tick
             started = time.monotonic()
             try:
                 tick()
@@ -218,7 +220,11 @@ class Hub:
         if tun.connected and tun.interface:
             rtt = parsers.parse_ping_ms(self.source.run("ping_server").stdout)
             b = parsers.parse_iface_bytes(self.source.run("iface_counters").stdout, tun.interface)
-            if b:
+            if b and prev and prev[1] == tun.interface and now - prev[0] < MIN_RATE_DT_S:
+                # Two ticks almost at once (a tab appeared and woke the loop): bytes over a few ms are
+                # noise, not a rate. Keep the older sample and the last rate.
+                rate = self._rate
+            elif b:
                 if prev and prev[1] == tun.interface and now > prev[0] and b[0] >= prev[2] and b[1] >= prev[3]:
                     dt = now - prev[0]
                     rate = ((b[0] - prev[2]) * 8 / dt / 1e6, (b[1] - prev[3]) * 8 / dt / 1e6)

@@ -167,6 +167,19 @@ class LeaseTests(unittest.TestCase):
         hub.tick_fast()
         self.assertGreater(hub.snapshot()["rate_mbps"]["down"], 0)       # 10 s apart is a sample, not a gap
 
+    def test_two_ticks_at_once_make_no_absurd_rate(self):
+        hub, clock = healthy_hub()
+        clock.t += config.FAST_INTERVAL_S                      # second sample, 2 s later: a real rate
+        hub.tick_fast()
+        before = hub.snapshot()["rate_mbps"]["down"]
+        self.assertIsNotNone(before)
+        clock.t += 0.01                                        # a tab appears and wakes the loop
+        hub.tick_fast()
+        self.assertEqual(hub.snapshot()["rate_mbps"]["down"], before)
+        clock.t += config.FAST_INTERVAL_S
+        hub.tick_fast()
+        self.assertLess(hub.snapshot()["rate_mbps"]["down"], 100)        # demo link is ~tens of Mb/s
+
     def test_snapshot_says_which_pace(self):
         hub, _ = healthy_hub()
         self.assertIsNone(hub.snapshot()["watch"])
