@@ -1,0 +1,89 @@
+{
+ "captured_at": 1798287113.035617,
+ "checks": {
+  "checks": [
+   {
+    "name": "My First Check",
+    "slug": "my-first-check",
+    "tags": "",
+    "grace": 3600,
+    "n_pings": 0,
+    "status": "new",
+    "started": false,
+    "last_ping": null,
+    "next_ping": null,
+    "manual_resume": false,
+    "methods": "",
+    "timeout": 86400,
+    "unique_key": "e5cb9303d2af2b3c41196dd7b4d7f46f93b348b1"
+   },
+   {
+    "name": "vpn traffic",
+    "slug": "",
+    "tags": "",
+    "grace": 7200,
+    "n_pings": 20,
+    "status": "up",
+    "started": false,
+    "last_ping": "2026-12-26T12:04:45+00:00",
+    "next_ping": "2026-12-26T13:04:45+00:00",
+    "manual_resume": false,
+    "methods": "",
+    "timeout": 3600,
+    "unique_key": "f550c9a457f3588d6d72bc9087dbc9a126c22d00"
+   },
+   {
+    "name": "vpn up",
+    "slug": "",
+    "tags": "",
+    "grace": 600,
+    "n_pings": 208,
+    "status": "up",
+    "started": false,
+    "last_ping": "2026-12-26T12:10:04+00:00",
+    "next_ping": "2026-12-26T12:15:04+00:00",
+    "manual_resume": false,
+    "methods": "",
+    "timeout": 300,
+    "unique_key": "9549d21aa1cd66ea1fe6576a432372a70bf2463a"
+   }
+  ]
+ },
+ "flips": {
+  "e5cb9303d2af2b3c41196dd7b4d7f46f93b348b1": {
+   "flips": []
+  },
+  "f550c9a457f3588d6d72bc9087dbc9a126c22d00": {
+   "flips": [
+    {
+     "timestamp": "2026-12-25T19:14:46+00:00",
+     "up": 1
+    },
+    {
+     "timestamp": "2026-12-25T19:13:55+00:00",
+     "up": 0
+    },
+    {
+     "timestamp": "2026-12-25T19:13:45+00:00",
+     "up": 1
+    }
+   ]
+  },
+  "9549d21aa1cd66ea1fe6576a432372a70bf2463a": {
+   "flips": [
+    {
+     "timestamp": "2026-12-25T19:14:46+00:00",
+     "up": 1
+    },
+    {
+     "timestamp": "2026-12-25T19:13:54+00:00",
+     "up": 0
+    },
+    {
+     "timestamp": "2026-12-25T19:13:45+00:00",
+     "up": 1
+    }
+   ]
+  }
+ }
+}

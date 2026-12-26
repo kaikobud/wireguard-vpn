@@ -14,6 +14,7 @@ A hands-on guide: rent a small Linux server, set up WireGuard on it by hand, use
 - **Hardening**: fail2ban, automatic security updates, and a forwarding rule that stops tunnel traffic from reaching private networks at your provider.
 - **Operations**: encrypted backups (with `age`) plus a restore drill, an alert by email when the VPN goes down or traffic nears your plan's allowance, and a monthly maintenance routine.
 - **Ad and tracker blocking** with AdGuard Home, running on the server and reachable only through the tunnel, with DNS over HTTPS to its upstream resolvers.
+- **Optional: a control panel on your Mac**: one local page that shows the tunnel, the server's health, traffic, updates, backups, AdGuard Home and alerts, and runs the maintenance jobs. It talks to the server only through SSH in the tunnel, so nothing new listens on the server.
 
 A self-hosted VPN shifts trust from your local network and ISP to your VPS provider. It hides your traffic from the café Wi-Fi, but it doesn't make you anonymous. [Part 1.6](docs/01-how-vpns-work.md#16-what-a-self-hosted-vpn-does-and-doesnt-protect-you-from) covers exactly what it does and doesn't protect you from.
 
@@ -81,6 +82,7 @@ Cherry Servers is named only because that's what this guide was tested on. It is
 | AdGuard Home | v1.0.3 |
 | Client | macOS 27.2 on Apple Silicon, WireGuard app 1.0.16 |
 | Backups | `age` 1.4.0 on the Mac |
+| Control panel (Part 9) | Python 3.15 from Homebrew on the Mac (3.11 or newer needed); the agent uses the server's Python 3.12 |
 | Network path | From Dhaka, Bangladesh, to the Singapore VPS (about 90 ms round trip through the tunnel) |
 | Tested | December 2026 |
 
@@ -98,6 +100,7 @@ Measured numbers in the parts (latency, throughput, MTU) come from this setup. T
 | 6. [Operations](docs/06-operations.md) | Encrypted backups and a restore drill, monitoring and alerts, a maintenance routine, recovery | 1–1.5 h |
 | 7. [Troubleshooting](docs/07-troubleshooting.md) | Symptom → cause → fix table, diagnostic toolkit, two safe simulated failures, MTU and blocked ports | Reference (30 min for the simulations) |
 | 8. [AdGuard Home](docs/08-adguard-home.md) | Ad and tracker blocking for the tunnel, bound to the tunnel address, DNS over HTTPS upstream | About 1 h |
+| 9. [Control panel](docs/09-admin-panel.md) (optional) | A local web panel on your Mac for the whole VPN: live status, the monthly checks, AdGuard Home, alerts, and one-click backup, upgrade and reboot jobs | 20–30 min |
 
 The times are rough. Altogether, plan on 5–7 hours of hands-on work plus the reading.
 
@@ -110,13 +113,14 @@ Each part starts with **what you'll do, how long it takes and what you need**, a
 3. Do Part 5 on another day, with fresh eyes: it changes how you reach the server over SSH.
 4. Do Part 6 right after Part 5, so your hardened server is backed up and monitored.
 5. Keep Part 7 open whenever something breaks. Part 8 is optional but worth it.
+6. Part 9 is optional too: add the panel once Part 6 works, as a faster way to run its routine.
 
 ## Repository layout
 
 ```
 wireguard-vpn/
 ├── README.md          this file
-├── docs/              the guide: Parts 1–8
+├── docs/              the guide: Parts 1–9 (images/: the panel screenshot)
 ├── server/            the example configs and scripts the parts use
 │   ├── wg0.conf.example                 annotated server config
 │   ├── client-full-tunnel.conf.example  annotated Mac client config
@@ -124,6 +128,7 @@ wireguard-vpn/
 │   ├── backup.sh                        (Mac) age-encrypted config backup over SSH
 │   ├── monthly-check.sh                 (Mac) read-only monthly health report
 │   └── monitoring/                      (server) Healthchecks and traffic-check scripts, systemd units, settings template
+├── panel/             the optional control panel (Part 9): run.sh, the app, its tests, the server-side agent
 └── LICENSE
 ```
 
@@ -172,7 +177,9 @@ This guide was tested in December 2026. These are the areas most likely to drift
 | Ubuntu 24.04 | Package versions; details of SSH socket activation | `apt policy <package>`, `systemctl status ssh.socket` |
 | WireGuard app for macOS | Button and menu labels | Check the publisher is the WireGuard Development Team |
 | AdGuard Home | Setup wizard screens, config file keys | Its official docs and release notes for your version |
-| Healthchecks.io | Free-tier limits | Its pricing page |
+| Healthchecks.io | Free-tier limits; where API keys are created | Its pricing page and API docs |
+| AdGuard Home's HTTP API (Part 9) | Endpoints or login behaviour in newer releases | `./panel/run.sh --test` after updating either; the `openapi/` folder in AdGuard Home's GitHub repository |
+| macOS tools used by the panel | Output of `networkQuality`, `scutil` | The panel's parsers have tests with real captures: rerun `--test` and compare with the tool's output |
 
 If your screen doesn't match a step, look at what the step is *for* (each section explains it) and find the equivalent.
 

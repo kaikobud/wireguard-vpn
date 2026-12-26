@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="panel-token" content="{{TOKEN}}">
+<title>vpn · ops</title>
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/css/app.css">
+<script src="/static/js/theme.js"></script>
+<script type="module" src="/static/js/main.js"></script>
+</head>
+<body class="booting">
+<a class="skip" href="#cards">Skip to cards</a>
+<header class="top">
+  <div class="brand"><b aria-hidden="true">◆</b> <span id="brand-name">vpn</span> <span class="faint">/ ops</span></div>
+  <div class="status" id="status" role="status" aria-live="polite"><span class="dot" aria-hidden="true"></span><span id="status-txt">Connecting to panel…</span></div>
+  <div class="counts mono" id="counts"></div>
+  <div class="badge" id="mode-badge" hidden>demo</div>
+  <div class="spacer"></div>
+  <div class="clock mono" id="clock" aria-label="Time in UTC and local time"></div>
+  <button class="teach-btn mono" id="teach-btn" title="Teach me: the command and a one-line why under every card (E)" aria-pressed="false">teach me <kbd>E</kbd></button>
+  <button class="kbd-btn" id="theme-btn" title="Toggle theme (T)" aria-label="Toggle theme"><kbd>T</kbd></button>
+  <button class="kbd-btn" id="keys-btn" title="Keyboard shortcuts (?)" aria-label="Show keyboard shortcuts"><kbd>?</kbd></button>
+  <button class="kbd-btn" id="palette-btn" title="Command palette (⌘K)" aria-label="Open command palette"><kbd>⌘K</kbd></button>
+</header>
+
+<section class="hero" id="hero" aria-label="Tunnel between this Mac and the VPN server">
+  <canvas id="link" aria-hidden="true"></canvas>
+  <div class="node">
+    <div class="role">client · mac</div>
+    <div class="city" id="here-label">MAC</div>
+    <div class="sub mono"><span>10.8.0.2</span> · <span id="iface">—</span></div>
+  </div>
+  <div class="wire">
+    <div class="readout"><div class="lbl">round trip</div><div class="big mono"><span id="rtt">—</span><small>ms</small></div></div>
+    <div class="under mono">
+      <span>↓ <b id="dn">—</b> Mb/s</span><span>↑ <b id="up">—</b> Mb/s</span><span>handshake <b id="hs">—</b> ago</span>
+    </div>
+  </div>
+  <div class="node r">
+    <div class="role">server · wg0</div>
+    <div class="city" id="server-label">VPN SERVER</div>
+    <div class="sub mono">10.8.0.1<span id="server-pub"></span></div>
+  </div>
+  <div class="overlay" id="down-state" hidden>
+    <div>
+      <h2>Tunnel down</h2>
+      <p><span id="down-detail">The tunnel is disconnected.</span> The panel can't reach the server until it's back.</p>
+      <button class="btn" id="connect-btn">Connect</button>
+      <p class="small faint" id="connect-msg"></p>
+    </div>
+  </div>
+  <div class="overlay" id="offline-state" hidden>
+    <div>
+      <h2>Panel stopped</h2>
+      <p>The local panel server isn't answering. Start it again with <code>./panel/run.sh</code>.</p>
+      <p class="small faint">Retrying every few seconds…</p>
+    </div>
+  </div>
+</section>
+
+<main id="cards">
+  <article class="card" data-card="throughput" tabindex="-1">
+    <h3><span class="s" id="s-throughput"></span>Throughput · 2 min</h3>
+    <div class="val mono"><span id="c-dn">—</span><small>Mb/s ↓</small> <span class="sep">/</span> <span id="c-up">—</span><small>↑</small></div>
+    <div class="spark" id="sp-tp"></div>
+    <div class="cmd">netstat -ibn  (utun byte counters, Mac side)</div>
+  </article>
+  <article class="card" data-card="rtt" tabindex="-1">
+    <h3><span class="s" id="s-rtt"></span>RTT to 10.8.0.1</h3>
+    <div class="val mono"><span id="c-rtt">—</span><small>ms</small></div>
+    <div class="spark" id="sp-rtt"></div>
+    <div class="cmd">ping -c 1 -t 2 10.8.0.1</div>
+  </article>
+  <article class="card" data-card="wireguard" data-tier="live" tabindex="-1">
+    <h3><span class="s" id="s-wireguard"></span>WireGuard · <span id="wg-peer" class="hl">peer</span></h3>
+    <div class="val mono"><span id="c-hs">—</span><small>since handshake</small></div>
+    <div class="row"><span>endpoint</span><b id="wg-ep">—</b></div>
+    <div class="row"><span>sent / received</span><b id="wg-tr">—</b></div>
+    <div class="row"><span>allowed · port</span><b id="wg-cfg">—</b></div>
+    <div class="row"><span>ssh vpn</span><b id="c-ssh">—</b></div>
+    <div class="cmd">wg show wg0 latest-handshakes | transfer | endpoints</div>
+  </article>
+  <article class="card" data-card="exit" tabindex="-1">
+    <h3><span class="s" id="s-exit"></span>Exit IP</h3>
+    <div class="val mono" id="c-ip">—</div>
+    <div class="row"><span>server's own IP</span><b id="c-ip-exp">—</b></div>
+    <div class="row"><span>checked</span><b id="c-ip-at">—</b></div>
+    <div class="cmd">curl -4 -s https://ifconfig.me   (Mac and server)</div>
+  </article>
+
+  <article class="card w2 tall" data-card="health" tabindex="-1">
+    <h3><span class="s" id="s-health"></span>Health · monthly-check
+      <span class="h-sum mono" id="h-sum"></span>
+      <button class="mini" id="refresh-btn" title="Re-run the server checks now (R)"><span class="spin" aria-hidden="true">↻</span> Refresh</button>
+    </h3>
+    <div class="asof mono" id="h-asof"></div>
+    <div class="health-list" id="checks" role="list"></div>
+    <div class="cmd">same checks, wording and thresholds as ./server/monthly-check.sh  (proof: ./panel/run.sh --parity)</div>
+  </article>
+  <article class="card w2" data-card="traffic" data-tier="status" tabindex="-1">
+    <h3><span class="s" id="s-traffic"></span>Traffic · <span id="t-month">this month</span><span class="h-sum mono" id="t-count"></span></h3>
+    <div class="t-top">
+      <div class="val mono"><span id="t-used">—</span><small id="t-of">of —</small></div>
+      <div class="t-pct mono" id="t-pct">—</div>
+    </div>
+    <div class="bar" id="t-bar" role="img" aria-label="Traffic this month">
+      <div class="proj" id="t-proj"></div><div class="fill" id="t-fill"></div><div class="tick" id="t-warn" title="alert threshold"></div><div class="now" id="t-now" title="how far the month is"></div>
+    </div>
+    <div class="t-legend mono"><span id="t-projtxt">—</span><span id="t-warntxt"></span></div>
+    <div class="days" id="t-days" aria-hidden="true"></div>
+    <div class="row"><span>eth0 in / out</span><b id="t-io">—</b></div>
+    <div class="row"><span>tunnel (wg0)</span><b id="t-wg">—</b></div>
+    <div class="cmd">vnstat --json m 2; vnstat --json d 31   (counted like wg-traffic-check)</div>
+  </article>
+  <article class="card" data-card="services" data-tier="status" tabindex="-1">
+    <h3><span class="s" id="s-services"></span>Services</h3>
+    <ul class="units" id="svc"></ul>
+    <div class="cmd">systemctl show -p ActiveState,SubState,Result,… &lt;units&gt;</div>
+  </article>
+  <article class="card" data-card="updates" data-tier="status" tabindex="-1">
+    <h3><span class="s" id="s-updates"></span>Updates <button class="mini push" data-job="upgrade" title="Monthly full-upgrade (asks first)">Upgrade…</button></h3>
+    <div class="val mono"><span id="u-n">—</span><small id="u-unit">pending</small></div>
+    <div class="row"><span>security</span><b id="u-sec">—</b></div>
+    <div class="row"><span>reboot</span><b id="u-reboot">—</b></div>
+    <div class="row"><span>kernel</span><b id="u-kernel">—</b></div>
+    <div class="row"><span>auto-updates ran</span><b id="u-uu">—</b></div>
+    <ul class="pkgs" id="u-pkgs"></ul>
+    <div class="cmd">apt list --upgradable; cat /run/reboot-required.pkgs</div>
+  </article>
+
+  <article class="card" data-card="server" data-tier="status" tabindex="-1">
+    <h3><span class="s" id="s-server"></span>Server · <span id="sv-host" class="hl">—</span></h3>
+    <div class="val mono"><span id="sv-up">—</span><small>up</small></div>
+    <div class="meter"><span>RAM</span><div class="bar sm"><div class="fill" id="sv-ram"></div></div><b class="mono" id="sv-ram-t">—</b></div>
+    <div class="meter"><span>disk</span><div class="bar sm"><div class="fill" id="sv-disk"></div></div><b class="mono" id="sv-disk-t">—</b></div>
+    <div class="row"><span>load 1 / 5 / 15</span><b id="sv-load">—</b></div>
+    <div class="row"><span>failed · journal err</span><b id="sv-err">—</b></div>
+    <div class="cmd">/proc/meminfo, df -B1 /, /proc/loadavg, systemctl --failed</div>
+  </article>
+  <article class="card" data-card="security" data-tier="status" tabindex="-1">
+    <h3><span class="s" id="s-security"></span>Security</h3>
+    <div class="val mono"><span id="sc-ban">—</span><small>banned now</small></div>
+    <div class="row"><span>bans total</span><b id="sc-tot">—</b></div>
+    <div class="row"><span>SSH keys authorized</span><b id="sc-keys">—</b></div>
+    <div class="row"><span>22 · 53+80</span><b id="sc-wg">—</b></div>
+    <div class="row"><span>NAT · INPUT</span><b id="sc-fw">—</b></div>
+    <div class="cmd">fail2ban-client status sshd; iptables -S INPUT</div>
+  </article>
+  <article class="card" data-card="tunnel" tabindex="-1">
+    <h3><span class="s" id="s-tunnel"></span>Tunnel</h3>
+    <div class="val mono" id="c-tun">—</div>
+    <div class="row"><span>interface</span><b id="c-iface">—</b></div>
+    <div class="row"><span>since</span><b id="c-since">—</b></div>
+    <div class="cmd" id="tunnel-cmd">scutil --nc status &lt;tunnel&gt;</div>
+  </article>
+  <article class="card" data-card="backup" tabindex="-1">
+    <h3><span class="s" id="s-backup"></span>Backup <button class="mini push" data-job="backup" title="Back up and keep only the newest (asks first)">Back up…</button></h3>
+    <div class="val mono"><span id="c-bdays">—</span><small id="c-bunit">days old</small></div>
+    <div class="row"><span>files</span><b id="c-bcount">—</b></div>
+    <div class="row"><span>age key</span><b id="c-agekey">—</b></div>
+    <div class="cmd">ls -t ~/vpn-backups/wg-backup-*.age</div>
+  </article>
+
+  <article class="card w2 tall agh" id="agh-card" data-card="adguard" tabindex="-1">
+    <h3><span class="s" id="s-adguard"></span>AdGuard Home · <span id="agh-ver" class="hl">—</span>
+      <span class="prot mono" id="agh-prot" role="status">—</span>
+      <button class="mini" id="agh-pause" data-act="agh-pause" title="Safe change: one click, undo for 10 min">Pause 10 min</button>
+    </h3>
+    <div class="agh-top">
+      <div>
+        <div class="val mono"><span id="agh-pct">—</span><small>% blocked</small></div>
+        <div class="sub mono" id="agh-of">—</div>
+      </div>
+      <div class="agh-kv mono">
+        <div><span>avg answer</span><b id="agh-avg">—</b></div>
+        <div><span>upstream</span><b id="agh-up">—</b></div>
+      </div>
+    </div>
+    <div class="hbars" id="agh-bars" role="img"></div>
+    <div class="hbars-x mono"><span>24 h ago</span><span>queries / hour · <b class="blk">■</b> blocked</span><span>now</span></div>
+    <div class="tops">
+      <div><div class="lbl">top blocked</div><ul class="toplist" id="agh-top-blocked"></ul></div>
+      <div><div class="lbl">top queried</div><ul class="toplist" id="agh-top-queried"></ul></div>
+    </div>
+    <ul class="units lists" id="agh-lists"></ul>
+    <div class="row"><span>custom rules</span><b id="agh-rules">—</b></div>
+    <div class="row"><span>version <button class="act on" data-job="agh-update" title="AdGuard Home update job (asks first, backs up first)">update…</button></span><b id="agh-update">—</b></div>
+    <div class="cmd">POST /control/login once (Keychain) → agh_session cookie; GET http://10.8.0.1/control/{status,stats,filtering/status}</div>
+    <div class="gate" id="agh-gate" hidden>
+      <div>
+        <h4 id="agh-gate-t"></h4>
+        <p id="agh-gate-p"></p>
+        <code class="gate-cmd" id="agh-gate-cmd"></code>
+        <div class="gate-btns"><button class="btn" id="agh-gate-copy">Copy command</button><button class="btn" id="agh-gate-retry">Retry</button></div>
+      </div>
+    </div>
+  </article>
+  <article class="card w2 tall ql" id="ql-card" data-card="querylog" tabindex="-1">
+    <h3><span class="s live" id="s-ql" data-level="ok"></span>Query log <span class="h-sum mono" id="ql-meta"></span></h3>
+    <div class="ql-bar">
+      <input id="ql-search" type="search" placeholder="Search domain or client   /" aria-label="Search the query log" autocomplete="off" spellcheck="false" maxlength="64">
+      <div class="seg" id="ql-filter" role="group" aria-label="Filter">
+        <button data-v="0" aria-pressed="true">All</button><button data-v="1" aria-pressed="false">Blocked</button>
+      </div>
+    </div>
+    <div class="ql-rows" id="ql-rows" role="list"><div class="ql-empty">Loading…</div></div>
+    <div class="cmd">GET http://10.8.0.1/control/querylog?search=…&amp;limit=60   (on screen only, every 10 s)</div>
+  </article>
+  <article class="card w2 speed" id="speed-card" data-card="speed" tabindex="-1">
+    <h3><span class="s" id="s-speed"></span>Speed test · networkQuality <span class="h-sum mono" id="sp-when"></span>
+      <button class="mini" data-job="speedtest" id="sp-run" title="Read-only, but uses 140-240 MB and fills the link for ~30 s">Run test</button></h3>
+    <div class="sp-top">
+      <div><div class="lbl">download</div><div class="val mono"><span id="sp-dn">—</span><small>Mb/s</small></div></div>
+      <div><div class="lbl">upload</div><div class="val mono"><span id="sp-up">—</span><small>Mb/s</small></div></div>
+      <div><div class="lbl">responsiveness</div><div class="val mono"><span id="sp-rpm">—</span><small>RPM</small></div></div>
+    </div>
+    <div class="lat" role="img" id="sp-lat" aria-label="Latency idle and under load">
+      <div class="lat-row" title="TCP handshake on the idle link (median)"><span>idle</span><div class="lat-bar"><i id="sp-idle-bar"></i></div><b class="mono" id="sp-idle">—</b></div>
+      <div class="lat-row" title="A fresh connection's TCP handshake while the link is full (median; the tick is the 90th percentile). Only waits in queues on the path."><span>new conn, loaded</span><div class="lat-bar path"><i id="sp-path-bar"></i><u id="sp-path-p90"></u></div><b class="mono" id="sp-path">—</b></div>
+      <div class="lat-row" title="A request sent on one of the loaded connections (median). Also waits behind the data already in that connection's own buffers."><span>inside the load</span><div class="lat-bar load"><i id="sp-self-bar"></i></div><b class="mono" id="sp-self">—</b></div>
+    </div>
+    <div class="sp-verdict" id="sp-verdict"></div>
+    <div class="sp-trend"><div class="lbl" id="sp-trend-l">trend</div><div class="spark" id="sp-trend"></div></div>
+    <div class="row"><span>via · test server</span><b id="sp-via">—</b></div>
+    <div class="row"><span>data used</span><b id="sp-bytes">—</b></div>
+    <div class="cmd">networkQuality -c -M 40   (Mac side, through the tunnel)</div>
+  </article>
+  <article class="card w2 alerts" id="hc-card" data-card="alerts" tabindex="-1">
+    <h3><span class="s" id="s-alerts"></span>Alerts · Healthchecks.io <span class="h-sum mono" id="hc-sum"></span></h3>
+    <div class="hc-checks" id="hc-checks"></div>
+    <div class="cmd">GET https://healthchecks.io/api/v3/checks/ and /checks/&lt;unique_key&gt;/flips/   (read-only key, every 5 min)</div>
+    <div class="gate" id="hc-gate" hidden>
+      <div>
+        <h4 id="hc-gate-t"></h4>
+        <p id="hc-gate-p"></p>
+        <code class="gate-cmd" id="hc-gate-cmd"></code>
+        <div class="gate-btns"><button class="btn" id="hc-gate-copy">Copy command</button><button class="btn" id="hc-gate-retry">Retry</button></div>
+      </div>
+    </div>
+  </article>
+  <article class="card w4 jobs" id="jobs-card" data-card="jobs" tabindex="-1">
+    <h3><span class="s" id="s-jobs"></span>Jobs <span class="h-sum mono" id="jobs-sum"></span></h3>
+    <div class="jobs-grid">
+      <ul class="job-list" id="jobs-list" aria-label="Jobs"></ul>
+      <section class="console" aria-label="Job log">
+        <div class="job-head">
+          <b id="job-title">No job yet</b><span class="chip mono" id="job-state"></span>
+          <span class="spacer"></span><span class="mono faint" id="job-elapsed"></span>
+        </div>
+        <ol class="job-steps" id="job-steps"></ol>
+        <div class="reboot" id="job-reboot" hidden>
+          <div class="rb-time mono" id="rb-time" aria-live="off">0:00</div>
+          <div><ol class="rb-rail mono" id="rb-rail"></ol><div class="rb-note" id="rb-note"></div></div>
+        </div>
+        <div class="job-log mono" id="job-log" role="log" aria-label="Job output" tabindex="0"></div>
+        <div class="job-result mono" id="job-result" role="status"></div>
+      </section>
+    </div>
+    <div class="cmd">risky jobs: plan → confirm → systemd-run unit on the server → journalctl -u &lt;unit&gt; -f -o json → verified result · audit: panel/audit.log</div>
+  </article>
+</main>
+
+<div class="hint mono">⌘K commands · ? shortcuts · E teach me</div>
+<div id="palette-root"></div>
+</body>
+</html>

@@ -1,0 +1,561 @@
+{
+ "time_units": "hours",
+ "top_queried_domains": [
+  {
+   "objects.githubusercontent.com": 94
+  },
+  {
+   "cdn.jsdelivr.net": 81
+  },
+  {
+   "site102.example": 57
+  },
+  {
+   "site103.example": 49
+  },
+  {
+   "mesu.apple.com": 46
+  },
+  {
+   "site104.example": 44
+  },
+  {
+   "site105.example": 44
+  },
+  {
+   "site106.example": 38
+  },
+  {
+   "site107.example": 36
+  },
+  {
+   "site108.example": 36
+  },
+  {
+   "api.github.com": 35
+  },
+  {
+   "www.bbc.co.uk": 33
+  },
+  {
+   "site48.example": 33
+  },
+  {
+   "site109.example": 33
+  },
+  {
+   "site110.example": 32
+  },
+  {
+   "site111.example": 32
+  },
+  {
+   "site112.example": 32
+  },
+  {
+   "site113.example": 31
+  },
+  {
+   "site114.example": 31
+  },
+  {
+   "ghcr.io": 30
+  },
+  {
+   "update.code.visualstudio.com": 29
+  },
+  {
+   "site115.example": 28
+  },
+  {
+   "site69.example": 27
+  },
+  {
+   "www.reddit.com": 26
+  },
+  {
+   "i.ytimg.com": 24
+  },
+  {
+   "site116.example": 24
+  },
+  {
+   "site117.example": 24
+  },
+  {
+   "site118.example": 24
+  },
+  {
+   "site119.example": 22
+  },
+  {
+   "docs.python.org": 22
+  },
+  {
+   "site120.example": 22
+  },
+  {
+   "site121.example": 21
+  },
+  {
+   "duckduckgo.com": 21
+  },
+  {
+   "example.org": 21
+  },
+  {
+   "site122.example": 20
+  },
+  {
+   "stackoverflow.com": 19
+  },
+  {
+   "en.wikipedia.org": 18
+  },
+  {
+   "site123.example": 18
+  },
+  {
+   "site124.example": 18
+  },
+  {
+   "site125.example": 18
+  },
+  {
+   "www.wikipedia.org": 17
+  },
+  {
+   "site126.example": 16
+  },
+  {
+   "outlook.office365.com": 15
+  },
+  {
+   "site127.example": 14
+  },
+  {
+   "site128.example": 14
+  },
+  {
+   "site129.example": 14
+  },
+  {
+   "www.cloudflare.com": 13
+  },
+  {
+   "mail.google.com": 13
+  },
+  {
+   "www.npr.org": 12
+  },
+  {
+   "news.ycombinator.com": 12
+  },
+  {
+   "site130.example": 12
+  },
+  {
+   "www.theguardian.com": 11
+  },
+  {
+   "site131.example": 11
+  },
+  {
+   "site132.example": 11
+  },
+  {
+   "site133.example": 11
+  },
+  {
+   "site134.example": 11
+  },
+  {
+   "www.apple.com": 11
+  },
+  {
+   "site135.example": 11
+  },
+  {
+   "ifconfig.me": 10
+  },
+  {
+   "site136.example": 10
+  },
+  {
+   "www.youtube.com": 10
+  },
+  {
+   "zoom.us": 10
+  },
+  {
+   "site137.example": 9
+  },
+  {
+   "site138.example": 9
+  },
+  {
+   "site139.example": 9
+  },
+  {
+   "site140.example": 9
+  },
+  {
+   "formulae.brew.sh": 9
+  },
+  {
+   "site141.example": 8
+  },
+  {
+   "site68.example": 8
+  },
+  {
+   "site142.example": 8
+  },
+  {
+   "site143.example": 8
+  },
+  {
+   "site144.example": 8
+  },
+  {
+   "site145.example": 8
+  },
+  {
+   "site146.example": 8
+  },
+  {
+   "site147.example": 7
+  },
+  {
+   "site148.example": 6
+  },
+  {
+   "site149.example": 6
+  },
+  {
+   "site150.example": 6
+  },
+  {
+   "site151.example": 6
+  },
+  {
+   "site152.example": 6
+  },
+  {
+   "site153.example": 6
+  },
+  {
+   "site154.example": 6
+  },
+  {
+   "github.com": 6
+  },
+  {
+   "site155.example": 6
+  },
+  {
+   "site156.example": 6
+  },
+  {
+   "site157.example": 5
+  },
+  {
+   "site76.example": 5
+  },
+  {
+   "site158.example": 5
+  },
+  {
+   "site159.example": 5
+  },
+  {
+   "site65.example": 5
+  },
+  {
+   "site61.example": 4
+  },
+  {
+   "site160.example": 4
+  },
+  {
+   "site50.example": 4
+  },
+  {
+   "site161.example": 4
+  },
+  {
+   "site162.example": 4
+  },
+  {
+   "site163.example": 4
+  },
+  {
+   "site57.example": 4
+  },
+  {
+   "site164.example": 4
+  },
+  {
+   "site165.example": 4
+  },
+  {
+   "site166.example": 4
+  }
+ ],
+ "top_clients": [
+  {
+   "10.8.0.2": 2708
+  }
+ ],
+ "top_blocked_domains": [
+  {
+   "adservice.google.com": 52
+  },
+  {
+   "ads.yahoo.com": 49
+  },
+  {
+   "adnxs.com": 47
+  },
+  {
+   "criteo.com": 46
+  },
+  {
+   "googlesyndication.com": 45
+  },
+  {
+   "app-measurement.com": 45
+  },
+  {
+   "googleadservices.com": 44
+  },
+  {
+   "doubleclick.net": 20
+  },
+  {
+   "scorecardresearch.com": 7
+  },
+  {
+   "metrics.icloud.com": 7
+  },
+  {
+   "graph.facebook.com": 6
+  },
+  {
+   "taboola.com": 6
+  },
+  {
+   "pixel.wp.com": 6
+  },
+  {
+   "ad.doubleclick.net": 4
+  },
+  {
+   "stats.g.doubleclick.net": 4
+  },
+  {
+   "browser.sentry-cdn.com": 4
+  },
+  {
+   "outbrain.com": 4
+  },
+  {
+   "amazon-adsystem.com": 3
+  },
+  {
+   "bat.bing.com": 2
+  },
+  {
+   "analytics.tiktok.com": 2
+  },
+  {
+   "site85.example": 2
+  },
+  {
+   "site86.example": 2
+  },
+  {
+   "site87.example": 2
+  },
+  {
+   "site88.example": 2
+  },
+  {
+   "site89.example": 2
+  },
+  {
+   "site90.example": 2
+  },
+  {
+   "site91.example": 2
+  },
+  {
+   "site92.example": 1
+  },
+  {
+   "site93.example": 1
+  },
+  {
+   "site94.example": 1
+  },
+  {
+   "site95.example": 1
+  },
+  {
+   "site96.example": 1
+  },
+  {
+   "site97.example": 1
+  },
+  {
+   "site98.example": 1
+  },
+  {
+   "site99.example": 1
+  },
+  {
+   "site100.example": 1
+  },
+  {
+   "site101.example": 1
+  }
+ ],
+ "top_upstreams_responses": [
+  {
+   "https://cloudflare-dns.com:443/dns-query": 2148
+  },
+  {
+   "9.9.9.9:53": 52
+  },
+  {
+   "1.1.1.1:53": 41
+  },
+  {
+   "8.8.8.8:53": 41
+  }
+ ],
+ "top_upstreams_avg_time": [
+  {
+   "https://cloudflare-dns.com:443/dns-query": 0.013588394785847299
+  },
+  {
+   "9.9.9.9:53": 0.003046846153846154
+  },
+  {
+   "1.1.1.1:53": 0.003045829268292683
+  },
+  {
+   "8.8.8.8:53": 0.0029594634146341463
+  }
+ ],
+ "dns_queries": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  445,
+  68,
+  36,
+  112,
+  0,
+  89,
+  92,
+  150,
+  145,
+  120,
+  603,
+  179,
+  706
+ ],
+ "blocked_filtering": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  123,
+  0,
+  0,
+  0,
+  0,
+  0,
+  8,
+  2,
+  2,
+  2,
+  110,
+  6,
+  174
+ ],
+ "replaced_safebrowsing": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ],
+ "replaced_parental": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ],
+ "num_dns_queries": 2745,
+ "num_blocked_filtering": 427,
+ "num_replaced_safebrowsing": 0,
+ "num_replaced_safesearch": 0,
+ "num_replaced_parental": 0,
+ "avg_processing_time": 0.014794
+}

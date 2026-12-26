@@ -1,0 +1,6 @@
+.run/
+audit.log
+__pycache__/
+speedtests.jsonl
+speedtests.tmp
+settings.json

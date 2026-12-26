@@ -1,0 +1,258 @@
+#!/usr/bin/python3 -IS
+# SPDX-License-Identifier: MIT
+"""vpnpanel-agent: read-only facts about this VPN server, printed as one JSON object.
+
+Installed root-owned at /usr/local/sbin/vpnpanel-agent (mode 750, Part 9 of the guide) and run by
+the panel on your Mac as `ssh vpn "sudo -n sh -c '/usr/local/sbin/vpnpanel-agent <tier>'"`:
+
+    live     every 10 s:   WireGuard handshakes/transfer/endpoints, load, memory, uptime
+    status   every 60 s:   units, firewall, kernel, disk, vnStat, fail2ban, peers, AdGuard version
+    slow     every 30 min: apt updates, journal errors, DNS test queries, latest AdGuard release,
+                           the server's own public IP (anything slow, external or noisy)
+
+Design rules (why this file looks the way it does):
+- **Collects, doesn't judge.** It returns the raw output of fixed commands; the panel parses and
+  evaluates on the Mac, where every parser is unit-tested. So this root-owned file stays small and
+  rarely needs to change when the panel's logic does.
+- **Read-only.** Nothing here writes a file, changes a setting or restarts anything.
+- **Never touches secrets.** It doesn't call `wg show dump` (prints the private key and PSKs) and
+  never sends a file that holds secrets: from wg0.conf it extracts only the [Peer] count and the
+  public keys with their `### Client <name>` comment; from /etc/wg-monitor.env only whitelisted,
+  non-secret keys (the Healthchecks ping URLs stay on the server).
+- **Fixed argv, no shell.** No argument from outside reaches a command line; the only input is the
+  tier name, checked against a dict.
+- `-I -S` in the shebang: ignore PYTHON* env vars, the user site dir and the cwd; skip site
+  imports (faster start, ~25 ms on a 1-vCPU VPS).
+"""
+
+import json
+import os
+import shutil
+import socket
+import subprocess
+import sys
+import time
+from concurrent.futures import ThreadPoolExecutor
+
+VERSION = 1
+ENV = {"PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin", "LANG": "C", "LC_ALL": "C"}
+WG_IF = "wg0"
+WG_CONF = f"/etc/wireguard/{WG_IF}.conf"
+MONITOR_ENV = "/etc/wg-monitor.env"
+MONITOR_KEYS = ("WAN_IF", "TRAFFIC_CAP_GB", "TRAFFIC_COUNT", "TRAFFIC_WARN_PCT", "EXTRA_UNITS")
+AGH = "/opt/AdGuardHome/AdGuardHome"
+UU_LOG = "/var/log/unattended-upgrades/unattended-upgrades.log"
+UU_MARKER = "INFO Starting unattended upgrades script"
+APT_STAMP = "/var/lib/apt/periodic/update-success-stamp"
+UNITS = ("wg-quick@wg0.service", "AdGuardHome.service", "fail2ban.service", "ssh.socket",
+         "wg-healthcheck.timer", "wg-healthcheck.service", "wg-traffic-check.timer", "wg-traffic-check.service",
+         "apt-daily-upgrade.timer", "unattended-upgrades.service", "vnstat.service")
+UNIT_PROPS = "Id,LoadState,ActiveState,SubState,Result,ActiveEnterTimestamp,LastTriggerUSec,NextElapseUSecRealtime"
+
+
+def run(argv, timeout=10.0):
+    """Run one fixed command. Never raises: a failure is data ({"rc": != 0, "err": ...})."""
+    try:
+        p = subprocess.run(argv, capture_output=True, text=True, timeout=timeout, env=ENV, stdin=subprocess.DEVNULL)
+        r = {"rc": p.returncode, "out": p.stdout}
+        if p.stderr.strip():
+            r["err"] = p.stderr.strip()[-500:]
+        return r
+    except subprocess.TimeoutExpired:
+        return {"rc": -1, "out": "", "err": f"timeout after {timeout}s"}
+    except OSError as e:
+        return {"rc": -2, "out": "", "err": str(e)}
+
+
+def read(path):
+    try:
+        with open(path, encoding="utf-8", errors="replace") as f:
+            return f.read()
+    except OSError:
+        return None
+
+
+def have(tool):
+    return shutil.which(tool, path=ENV["PATH"]) is not None
+
+
+# -- facts that need a little care (files with secrets in them) ---------------------------------
+def wg_conf_facts(text):
+    """Public facts from wg0.conf, same logic as monthly-check.sh and wg-status.sh:
+    the number of [Peer] sections, and PublicKey -> name from the `### Client <name>` comment
+    above it. PrivateKey/PresharedKey lines are never looked at."""
+    if text is None:
+        return {"exists": False, "peer_sections": 0, "names": {}}
+    sections, names, pending = 0, {}, ""
+    for line in text.splitlines():
+        if line.startswith("[Peer]"):
+            sections += 1
+        elif line.startswith("### Client "):
+            parts = line.split()
+            pending = parts[2] if len(parts) > 2 else ""
+        elif line.startswith("PublicKey") and pending:
+            parts = line.split()
+            if len(parts) >= 3:
+                names[parts[2]] = pending
+            pending = ""
+    return {"exists": True, "peer_sections": sections, "names": names}
+
+
+def monitor_env_facts(text):
+    """Only the whitelisted keys; HC_* ping URLs never leave the server."""
+    out = {}
+    for line in (text or "").splitlines():
+        key, sep, value = line.partition("=")
+        if sep and key.strip() in MONITOR_KEYS:
+            out[key.strip()] = value.strip().strip('"').strip("'")
+    return out
+
+
+def ssh_key_count():
+    """Same count as monthly-check.sh: lines starting with a key type in root's and users' files."""
+    paths = ["/root/.ssh/authorized_keys"]
+    try:
+        paths += [f"/home/{u}/.ssh/authorized_keys" for u in sorted(os.listdir("/home"))]
+    except OSError:
+        pass
+    n = 0
+    for p in paths:
+        for line in (read(p) or "").splitlines():
+            if line.startswith(("ssh-", "ecdsa-", "sk-")):
+                n += 1
+    return n
+
+
+def wg_ipv4(text):
+    """`ip -o -4 addr show wg0` -> '10.8.0.1' (the script's awk: field 4 without the prefix)."""
+    for line in (text or "").splitlines():
+        f = line.split()
+        if len(f) >= 4 and f[2] == "inet":
+            return f[3].split("/")[0]
+    return None
+
+
+def uu_last_line():
+    last = None
+    for line in (read(UU_LOG) or "").splitlines():
+        if UU_MARKER in line:
+            last = line
+    return last
+
+
+def mtime(path):
+    try:
+        return os.stat(path).st_mtime
+    except OSError:
+        return None
+
+
+def journal_errors():
+    r = run(["journalctl", "-p", "err", "--since", "31 days ago", "-q", "--no-pager"], timeout=20)
+    lines = r["out"].splitlines()
+    return {"rc": r["rc"], "count": len(lines), "tail": lines[-10:]}
+
+
+# -- tiers ------------------------------------------------------------------------------------
+def wg(sub):
+    return run(["wg", "show", WG_IF, sub])
+
+
+def tier_live():
+    return {
+        "wg_handshakes": wg("latest-handshakes"),
+        "wg_transfer": wg("transfer"),
+        "wg_endpoints": wg("endpoints"),
+        "loadavg": read("/proc/loadavg"),
+        "meminfo": read("/proc/meminfo"),
+        "uptime": read("/proc/uptime"),
+    }
+
+
+def tier_status():
+    agh = os.access(AGH, os.X_OK)
+    jobs = {
+        "lsb": lambda: run(["lsb_release", "-ds"]),
+        "uptime_p": lambda: run(["uptime", "-p"]),
+        "units": lambda: run(["systemctl", "show", "-p", UNIT_PROPS, *UNITS]),
+        "failed": lambda: run(["systemctl", "--failed", "--no-legend", "--plain"]),
+        "wg_peers": lambda: wg("peers"),
+        "wg_allowed": lambda: wg("allowed-ips"),
+        "wg_keepalive": lambda: wg("persistent-keepalive"),
+        "wg_port": lambda: wg("listen-port"),
+        "ipt_input": lambda: run(["iptables", "-S", "INPUT"]),
+        "ipt_nat_post": lambda: run(["iptables", "-t", "nat", "-S", "POSTROUTING"]),
+        "df": lambda: run(["df", "-B1", "--output=size,used,avail,pcent", "/"]),
+        "free": lambda: run(["free", "-m"]),
+        "route_default": lambda: run(["ip", "-o", "-4", "route", "show", "to", "default"]),
+        "wg_addr": lambda: run(["ip", "-o", "-4", "addr", "show", WG_IF]),
+        "vnstat_m": lambda: run(["vnstat", "--json", "m", "2"]) if have("vnstat") else None,
+        "vnstat_d": lambda: run(["vnstat", "--json", "d", "31"]) if have("vnstat") else None,
+        "fail2ban": lambda: run(["fail2ban-client", "status", "sshd"]) if have("fail2ban-client") else None,
+        "agh_version": lambda: run([AGH, "--version"]) if agh else None,
+    }
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        futures = {k: pool.submit(fn) for k, fn in jobs.items()}
+        facts = {k: f.result() for k, f in futures.items()}
+    try:
+        boot = sorted(n[len("vmlinuz-"):] for n in os.listdir("/boot") if n.startswith("vmlinuz-"))
+    except OSError:
+        boot = []
+    facts.update({
+        "hostname": socket.gethostname(),
+        "uname_r": os.uname().release,
+        "boot_kernels": boot,
+        "reboot_required": os.path.exists("/run/reboot-required"),
+        "reboot_pkgs": read("/run/reboot-required.pkgs"),
+        "wg_conf": wg_conf_facts(read(WG_CONF)),
+        "wg_status_sh": have("wg-status.sh"),
+        "monitor_env": monitor_env_facts(read(MONITOR_ENV)),
+        "ssh_keys": ssh_key_count(),
+        "agh_installed": agh,
+    })
+    return facts
+
+
+def tier_slow():
+    agh = os.access(AGH, os.X_OK)
+    dns_ip = wg_ipv4(run(["ip", "-o", "-4", "addr", "show", WG_IF])["out"])
+
+    def dig(name):
+        if not (agh and dns_ip):
+            return None
+        return run(["dig", "+short", "+time=3", "+tries=1", f"@{dns_ip}", name, "A"], timeout=8)
+
+    jobs = {
+        "apt_upgradable": lambda: run(["apt", "list", "--upgradable"], timeout=60),
+        "journal_err": journal_errors,
+        "dig_example": lambda: dig("example.org"),
+        "dig_doubleclick": lambda: dig("doubleclick.net"),
+        "agh_latest": lambda: run(["curl", "-s", "-m", "10", "-o", "/dev/null", "-w", "%{redirect_url}",
+                                   "https://github.com/AdguardTeam/AdGuardHome/releases/latest"], timeout=15) if agh else None,
+        "server_exit_ip": lambda: run(["curl", "-4", "-s", "-m", "10", "https://ifconfig.me"], timeout=15),
+    }
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        futures = {k: pool.submit(fn) for k, fn in jobs.items()}
+        facts = {k: f.result() for k, f in futures.items()}
+    facts.update({"dns_ip": dns_ip, "apt_lists_stamp": mtime(APT_STAMP), "uu_last": uu_last_line()})
+    return facts
+
+
+TIERS = {"live": tier_live, "status": tier_status, "slow": tier_slow}
+
+
+def main(argv):
+    if len(argv) != 2 or argv[1] not in TIERS:
+        print(f"usage: vpnpanel-agent {{{'|'.join(TIERS)}}}", file=sys.stderr)
+        return 2
+    t0 = time.monotonic()
+    facts = TIERS[argv[1]]()
+    out = {"agent": VERSION, "tier": argv[1], "host_now": time.time(),
+           "took_ms": round((time.monotonic() - t0) * 1000), "facts": facts}
+    json.dump(out, sys.stdout, separators=(",", ":"))
+    sys.stdout.write("\n")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

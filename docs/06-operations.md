@@ -36,6 +36,7 @@ Everything you typed or generated on the server lives in a handful of files. Eve
 | `/etc/apt/apt.conf.d/52unattended-reboot` | [5.4](05-hardening.md#54-automatic-security-updates) | Automatic reboots |
 | `/etc/wg-monitor.env`, the two monitoring scripts and their systemd units | [6.2](#62-monitoring) | Monitoring, including the ping URLs |
 | AdGuard Home's config file, unit and override | [Part 8](08-adguard-home.md) | Its settings and your allow rules. Its query log is left out on purpose: it's your browsing history. |
+| `/usr/local/sbin/vpnpanel-agent` | [Part 9](09-admin-panel.md) | Only if you installed the optional control panel: its read-only agent. `backup.sh` skips it when it's not there. |
 
 Left out: program files (apt reinstalls them), vnStat's traffic history (only statistics) and logs.
 

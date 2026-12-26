@@ -18,6 +18,8 @@
 # lists) is left out on purpose; the binary is reinstalled from the release (Part 8.11):
 #   /opt/AdGuardHome/AdGuardHome.yaml            settings, incl. the dashboard password hash
 #   /etc/systemd/system/AdGuardHome.service, AdGuardHome.service.d/override.conf
+# and the read-only agent of the optional Mac control panel (Part 9), if you installed it:
+#   /usr/local/sbin/vpnpanel-agent
 #
 # One-time setup on the Mac (Part 6.1):
 #   brew install age
@@ -55,7 +57,8 @@ for f in etc/iptables/rules.v6 etc/ssh/sshd_config.d/10-hardening.conf \
          etc/systemd/system/wg-healthcheck.service etc/systemd/system/wg-healthcheck.timer \
          etc/systemd/system/wg-traffic-check.service etc/systemd/system/wg-traffic-check.timer \
          opt/AdGuardHome/AdGuardHome.yaml etc/systemd/system/AdGuardHome.service \
-         etc/systemd/system/AdGuardHome.service.d/override.conf; do
+         etc/systemd/system/AdGuardHome.service.d/override.conf \
+         usr/local/sbin/vpnpanel-agent; do
   if sudo test -e "/$f"; then set -- "$@" "$f"; else echo "backup.sh: skipping /$f (not on this server)" >&2; fi
 done
 sudo tar -czf - -C / "$@"'

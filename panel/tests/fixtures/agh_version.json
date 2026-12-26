@@ -1,0 +1,7 @@
+{
+ "new_version": "v1.0.3",
+ "announcement": "AdGuard Home v1.0.3 is now available!",
+ "announcement_url": "https://github.com/AdguardTeam/AdGuardHome/releases/tag/v1.0.3",
+ "can_autoupdate": false,
+ "disabled": false
+}

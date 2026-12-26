@@ -1,0 +1,26 @@
+Encrypted backup saved: /Users/me/vpn-backups/wg-backup-20261226-142526.tar.gz.age
+Contents:
+etc/wireguard/
+etc/wireguard/server.pub
+etc/wireguard/server.key
+etc/wireguard/clients/
+etc/wireguard/clients/mac.pub
+etc/wireguard/clients/mac.psk
+etc/wireguard/wg0.conf
+etc/iptables/rules.v4
+etc/sysctl.d/99-wireguard.conf
+etc/iptables/rules.v6
+etc/ssh/sshd_config.d/10-hardening.conf
+etc/fail2ban/jail.local
+etc/apt/apt.conf.d/52unattended-reboot
+etc/wg-monitor.env
+usr/local/sbin/wg-healthcheck
+usr/local/sbin/wg-traffic-check
+etc/systemd/system/wg-healthcheck.service
+etc/systemd/system/wg-healthcheck.timer
+etc/systemd/system/wg-traffic-check.service
+etc/systemd/system/wg-traffic-check.timer
+opt/AdGuardHome/AdGuardHome.yaml
+etc/systemd/system/AdGuardHome.service
+etc/systemd/system/AdGuardHome.service.d/override.conf
+usr/local/sbin/vpnpanel-agent

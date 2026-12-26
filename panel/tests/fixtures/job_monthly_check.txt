@@ -1,0 +1,32 @@
+== Server: vpn-server, Ubuntu 24.04.5 LTS, up 13 hours, 5 minutes
+OK    wg-quick@wg0 is active
+OK    1 peer(s) live, 1 in /etc/wireguard/wg0.conf
+      NAME         TUNNEL_IP      ENDPOINT               LAST_HANDSHAKE          RX        TX
+      mac          10.8.0.2       198.51.100.23:32558    1m 59s ago           170MB    1011MB
+OK    exactly 1 MASQUERADE rule
+OK    SSH (22) is accepted only on wg0
+OK    INPUT ends in REJECT/DROP
+OK    unattended-upgrades last ran 2026-12-26 06:41:04 UTC
+OK    no security updates waiting (package lists from 2026-12-26 06:08 UTC)
+OK    no reboot pending
+OK    running the newest installed kernel (6.8.0-163-generic)
+OK    no failed systemd units
+INFO  1 error-level journal line(s) in 31 days (look: journalctl -p err --since '31 days ago')
+OK    root disk 13% used
+INFO  memory available: 581 MB of 961 MB
+OK    wg-healthcheck.timer active, last run: success
+OK    wg-traffic-check.timer active, last run: success
+OK    AdGuardHome is active
+OK    AdGuard Home resolves example.org on 10.8.0.1
+OK    AdGuard Home blocks doubleclick.net
+OK    DNS (53) and dashboard (80) are accepted only on wg0
+OK    AdGuard Home v1.0.3 is the latest release
+INFO  traffic on eth0, last 2 months (allowance: 1000 GB):
+      2026-12      3.16 GiB |    3.26 GiB |    6.42 GiB |    1.07 Mbit/s
+INFO  fail2ban sshd: Currently banned: 0  Total banned: 0  
+INFO  1 SSH key(s) authorized (should equal the devices you manage the server from)
+== Mac
+OK    the Mac's traffic leaves via the server (203.0.113.10)
+OK    newest backup is 0 day(s) old (1 in /Users/me/vpn-backups): wg-backup-20261226-142526.tar.gz.age
+OK    age key present (/Users/me/.config/age/vpn-backup.key), v1.4.0
+== 0 warning(s)

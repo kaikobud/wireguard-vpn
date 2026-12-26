@@ -1,0 +1,40 @@
+Name       Mtu   Network       Address            Ipkts Ierrs     Ibytes    Opkts Oerrs     Obytes  Coll
+lo0        16384 <Link#1>                       2538549     0  282506513  2538549     0  282506513     0
+lo0        16384 127           127.0.0.1        2538549     -  282506513  2538549     -  282506513     -
+lo0        16384 ::1/128     ::1                2538549     -  282506513  2538549     -  282506513     -
+lo0        16384 fe80::maskedmasked%lo0 fe80::masked          2538549     -  282506513  2538549     -  282506513     -
+gif0*      1280  <Link#2>                             0     0          0        0     0          0     0
+stf0*      1280  <Link#3>                             0     0          0        0     0          0     0
+anpi0      1500  <Link#4>    xx:xx:xx:xx:xx:xx        0     0          0        0     0          0     0
+anpi3      1500  <Link#5>    xx:xx:xx:xx:xx:xx        0     0          0        0     0          0     0
+anpi1      1500  <Link#6>    xx:xx:xx:xx:xx:xx        0     0          0        0     0          0     0
+en4        1500  <Link#7>    xx:xx:xx:xx:xx:xx        0     0          0        0     0          0     0
+en5        1500  <Link#8>    xx:xx:xx:xx:xx:xx        0     0          0        0     0          0     0
+en6        1500  <Link#9>    xx:xx:xx:xx:xx:xx        0     0          0        0     0          0     0
+en1        1500  <Link#10>   xx:xx:xx:xx:xx:xx        0     0          0        0     0          0     0
+en2        1500  <Link#11>   xx:xx:xx:xx:xx:xx        0     0          0        0     0          0     0
+en3        1500  <Link#12>   xx:xx:xx:xx:xx:xx        0     0          0        0     0          0     0
+bridge0    1500  <Link#15>   xx:xx:xx:xx:xx:xx        0     0          0        0     0          0     0
+utun0      1500  <Link#18>                            0     0          0        1     0        100     0
+utun0      1500  fe80::masked fe80::masked        0     -          0        1     -        100     -
+utun1      1380  <Link#19>                            0     0          0       90     0      16734     0
+utun1      1380  fe80::masked fe80::masked        0     -          0       90     -      16734     -
+ap1*       1500  <Link#13>   xx:xx:xx:xx:xx:xx        0     0          0        0     0          0     0
+en0        1500  <Link#14>   xx:xx:xx:xx:xx:xx 31285181     0 42312191810 18865198     0 2742286835     0
+en0        1500  fe80::masked fe80::masked 31285181     - 42312191810 18865198     - 2742286835     -
+en0        1500  192.168.0     192.168.0.102   31285181     - 42312191810 18865198     - 2742286835     -
+awdl0      1500  <Link#16>   xx:xx:xx:xx:xx:xx      320     0     135403      691     0     121375     0
+awdl0      1500  fe80::masked fe80::masked      320     -     135403      691     -     121375     -
+llw0       1500  <Link#17>   xx:xx:xx:xx:xx:xx        0     0          0        0     0          0     0
+llw0       1500  fe80::masked fe80::masked        0     -          0        0     -          0     -
+utun2      2000  <Link#20>                            0     0          0       89     0      16674     0
+utun2      2000  fe80::masked fe80::masked        0     -          0       89     -      16674     -
+utun3      1000  <Link#21>                            0     0          0       89     0      16674     0
+utun3      1000  fe80::masked fe80::masked        0     -          0       89     -      16674     -
+nan0*      1500  <Link#22>   xx:xx:xx:xx:xx:xx        0     0          0        0     0          0     0
+utun4      1380  <Link#23>                           48     0       7630       30     0       4351     0
+utun4      1380  fe80::masked fe80::masked       48     -       7630       30     -       4351     -
+utun5      1380  <Link#24>                            0     0          0       89     0      16674     0
+utun5      1380  fe80::masked fe80::masked        0     -          0       89     -      16674     -
+utun6      1420  <Link#26>                       146862     0   76602413   147712     0   64708075     0
+utun6      1420  10.8.0.2/32   10.8.0.2          146862     -   76602413   147712     -   64708075     -

@@ -1,0 +1,2674 @@
+{
+ "data": [
+  {
+   "answer": [
+    {
+     "type": "A",
+     "value": "192.0.2.10",
+     "ttl": 298
+    }
+   ],
+   "answer_dnssec": false,
+   "cached": false,
+   "client": "10.8.0.2",
+   "client_proto": "",
+   "elapsedMs": "5.094482",
+   "question": {
+    "class": "IN",
+    "name": "github.com",
+    "type": "A"
+   },
+   "reason": "NotFilteredNotFound",
+   "rules": [],
+   "status": "NOERROR",
+   "time": "2026-12-26T08:54:39.081260106Z",
+   "upstream": "https://cloudflare-dns.com:443/dns-query"
+  },
+  {
+   "answer": [
+    {
+     "type": "A",
+     "value": "198.51.100.10",
+     "ttl": 236
+    },
+    {
+     "type": "A",
+     "value": "203.0.113.10",
+     "ttl": 236
+    },
+    {
+     "type": "A",
+     "value": "192.0.2.11",
+     "ttl": 236
+    },
+    {
+     "type": "A",
+     "value": "198.51.100.11",
+     "ttl": 236
+    },
+    {
+     "type": "A",
+     "value": "203.0.113.11",
+     "ttl": 236
+    },
+    {
+     "type": "A",
+     "value": "192.0.2.12",
+     "ttl": 236
+    },
+    {
+     "type": "A",
+     "value": "198.51.100.12",
+     "ttl": 236
+    },
+    {
+     "type": "A",
+     "value": "203.0.113.12",
+     "ttl": 236
+    }
+   ],
+   "answer_dnssec": false,
+   "cached": false,
+   "client": "10.8.0.2",
+   "client_proto": "",
+   "elapsedMs": "4.348272000000001",
+   "question": {
+    "class": "IN",
+    "name": "api.github.com",
+    "type": "A"
+   },
+   "reason": "NotFilteredNotFound",
+   "rules": [],
+   "status": "NOERROR",
+   "time": "2026-12-26T08:54:31.022597308Z",
+   "upstream": "https://cloudflare-dns.com:443/dns-query"
+  },
+  {
+   "answer": [
+    {
+     "type": "A",
+     "value": "192.0.2.13",
+     "ttl": 18
+    },
+    {
+     "type": "A",
+     "value": "198.51.100.13",
+     "ttl": 18
+    }
+   ],
+   "answer_dnssec": false,
+   "cached": false,
+   "client": "10.8.0.2",
+   "client_proto": "",
+   "elapsedMs": "5.796879",
+   "question": {
+    "class": "IN",
+    "name": "www.apple.com",
+    "type": "A"
+   },
+   "reason": "NotFilteredNotFound",
+   "rules": [],
+   "status": "NOERROR",
+   "time": "2026-12-26T08:54:27.700794703Z",
+   "upstream": "https://cloudflare-dns.com:443/dns-query"
+  },
+  {
+   "answer": [
+    {
+     "type": "CNAME",
+     "value": "www.google.com",
+     "ttl": 121
+    },
+    {
+     "type": "CNAME",
+     "value": "fonts.gstatic.com",
+     "ttl": 121
+    },
+    {
+     "type": "A",
+     "value": "203.0.113.13",
+     "ttl": 121
+    },
+    {
+     "type": "A",
+     "value": "192.0.2.14",
+     "ttl": 121
+    }
+   ],
+   "answer_dnssec": false,
+   "cached": false,
+   "client": "10.8.0.2",
+   "client_proto": "",
+   "elapsedMs": "4.958199",
+   "question": {
+    "class": "IN",
+    "name": "gateway.icloud.com",
+    "type": "A"
+   },
+   "reason": "NotFilteredNotFound",
+   "rules": [],
+   "status": "NOERROR",
+   "time": "2026-12-26T08:54:23.401913739Z",
+   "upstream": "https://cloudflare-dns.com:443/dns-query"
+  },
+  {
+   "answer": [
+    {
+     "type": "A",
+     "value": "198.51.100.14",
+     "ttl": 300
+    },
+    {
+     "type": "A",
+     "value": "203.0.113.14",
+     "ttl": 300
+    },
+    {
+     "type": "A",
+     "value": "192.0.2.15",
+     "ttl": 300
+    },
+    {
+     "type": "A",
+     "value": "198.51.100.15",
+     "ttl": 300
+    },
+    {
+     "type": "A",
+     "value": "203.0.113.15",
+     "ttl": 300
+    },
+    {
+     "type": "A",
+     "value": "192.0.2.16",
+     "ttl": 300
+    },
+    {
+     "type": "A",
+     "value": "198.51.100.16",
+     "ttl": 300
+    },
+    {
+     "type": "A",
+     "value": "203.0.113.16",
+     "ttl": 300
+    }
+   ],
+   "answer_dnssec": false,
+   "cached": false,
+   "client": "10.8.0.2",
+   "client_proto": "",
+   "elapsedMs": "3.515402",
+   "question": {
+    "class": "IN",
+    "name": "en.wikipedia.org",
+    "type": "A"
+   },
+   "reason": "NotFilteredNotFound",
+   "rules": [],
+   "status": "NOERROR",
+   "time": "2026-12-26T08:54:20.745379137Z",
+   "upstream": "https://cloudflare-dns.com:443/dns-query"
+  },
+  {
+   "answer": [
+    {
+     "type": "A",
+     "value": "192.0.2.17",
+     "ttl": 92
+    },
+    {
+     "type": "A",
+     "value": "198.51.100.17",
+     "ttl": 92
+    },
+    {
+     "type": "A",
+     "value": "203.0.113.17",
+     "ttl": 92
+    },
+    {
+     "type": "A",
+     "value": "192.0.2.18",
+     "ttl": 92
+    },
+    {
+     "type": "A",
+     "value": "198.51.100.18",
+     "ttl": 92
+    },
+    {
+     "type": "A",
+     "value": "203.0.113.18",
+     "ttl": 92
+    },
+    {
+     "type": "A",
+     "value": "192.0.2.19",
+     "ttl": 92
+    },
+    {
+     "type": "A",
+     "value": "198.51.100.19",
+     "ttl": 92
+    }
+   ],
+   "answer_dnssec": false,
+   "cached": false,
+   "client": "10.8.0.2",
+   "client_proto": "",
+   "elapsedMs": "3.890816",
+   "question": {
+    "class": "IN",
+    "name": "news.ycombinator.com",
+    "type": "A"
+   },
+   "reason": "NotFilteredNotFound",
+   "rules": [],
+   "status": "NOERROR",
+   "time": "2026-12-26T08:54:20.744857472Z",
+   "upstream": "https://cloudflare-dns.com:443/dns-query"
+  },
+  {
+   "answer": [
+    {
+     "type": "A",
+     "value": "192.0.2.18",
+     "ttl": 300
+    },
+    {
+     "type": "A",
+     "value": "198.51.100.19",
+     "ttl": 300
+    },
+    {
+     "type": "A",
+     "value": "192.0.2.17",
+     "ttl": 300
+    },
+    {
+     "type": "A",
+     "value": "203.0.113.17",
+     "ttl": 300
+    },
+    {
+     "type": "A",
+     "value": "203.0.113.18",
+     "ttl": 300
+    },
+    {
+     "type": "A",
+     "value": "198.51.100.18",
+     "ttl": 300
+    },
+    {
+     "type": "A",
+     "value": "198.51.100.17",
+     "ttl": 300
+    },
+    {
+     "type": "A",
+     "value": "192.0.2.19",
+     "ttl": 300
+    }
+   ],
+   "answer_dnssec": false,
+   "cached": false,
+   "client": "10.8.0.2",
+   "client_proto": "",
+   "elapsedMs": "6.840592",
+   "question": {
+    "class": "IN",
+    "name": "www.youtube.com",
+    "type": "A"
+   },
+   "reason": "NotFilteredNotFound",
+   "rules": [],
+   "status": "NOERROR",
+   "time": "2026-12-26T08:54:14.463530668Z",
+   "upstream": "https://cloudflare-dns.com:443/dns-query"
+  },
+  {
+   "answer": [
+    {
+     "type": "CNAME",
+     "value": "pypi.org",
+     "ttl": 92
+    },
+    {
+     "type": "CNAME",
+     "value": "files.pythonhosted.org",
+     "ttl": 92
+    },
+    {
+     "type": "A",
+     "value": "203.0.113.19",
+     "ttl": 92
+    },
+    {
+     "type": "A",
+     "value": "192.0.2.20",
+     "ttl": 92
+    }
+   ],
+   "answer_dnssec": false,
+   "cached": false,
+   "client": "10.8.0.2",
+   "client_proto": "",
+   "elapsedMs": "4.303482",
+   "question": {
+    "class": "IN",
+    "name": "i.ytimg.com",
+    "type": "A"
+   },
+   "reason": "NotFilteredNotFound",
+   "rules": [],
+   "status": "NOERROR",
+   "time": "2026-12-26T08:54:13.395091363Z",
+   "upstream": "https://cloudflare-dns.com:443/dns-query"
+  },
+  {
+   "answer": [
+    {
+     "type": "A",
+     "value": "0.0.0.0",
+     "ttl": 10
+    }
+   ],
+   "answer_dnssec": false,
+   "cached": false,
+   "client": "10.8.0.2",
+   "client_proto": "",
+   "elapsedMs": "0.06832099999999999",
+   "question": {
+    "class": "IN",
+    "name": "googleadservices.com",
+    "type": "A"
+   },
+   "reason": "FilteredBlackList",
+   "rules": [
+    {
+     "filter_list_id": 1,
+     "text": "||googleadservices.com^"
+    }
+   ],
+   "status": "NOERROR",
+   "time": "2026-12-26T08:53:50.401254316Z",
+   "upstream": ""
+  },
+  {
+   "answer": [
+    {
+     "type": "A",
+     "value": "0.0.0.0",
+     "ttl": 10
+    }
+   ],
+   "answer_dnssec": false,
+   "cached": false,
+   "client": "10.8.0.2",
+   "client_proto": "",
+   "elapsedMs": "0.07377099999999999",
+   "question": {
+    "class": "IN",
+    "name": "app-measurement.com",
+    "type": "A"
+   },
+   "reason": "FilteredBlackList",
+   "rules": [
+    {
+     "filter_list_id": 1,
+     "text": "||app-measurement.com^"
+    }
+   ],
+   "status": "NOERROR",
+   "time": "2026-12-26T08:53:50.349453079Z",
+   "upstream": ""
+  },
+  {
+   "answer": [
+    {
+     "type": "A",
+     "value": "0.0.0.0",
+     "ttl": 10
+    }
+   ],
+   "answer_dnssec": false,
+   "cached": false,
+   "client": "10.8.0.2",
+   "client_proto": "",
+   "elapsedMs": "0.083711",
+   "question": {
+    "class": "IN",
+    "name": "googlesyndication.com",
+    "type": "A"
+   },
+   "reason": "FilteredBlackList",
+   "rules": [
+    {
+     "filter_list_id": 1,
+     "text": "||googlesyndication.com^"
+    }
+   ],
+   "status": "NOERROR",
+   "time": "2026-12-26T08:53:50.261097986Z",
+   "upstream": ""
+  },
+  {
+   "answer": [
+    {
+     "type": "A",
+     "value": "0.0.0.0",
+     "ttl": 10
+    }
+   ],
+   "answer_dnssec": false,
+   "cached": false,
+   "client": "10.8.0.2",
+   "client_proto": "",
+   "elapsedMs": "0.085001",
+   "question": {
+    "class": "IN",
+    "name": "adservice.google.com",
+    "type": "A"
+   },
+   "reason": "FilteredBlackList",
+   "rules": [
+    {
+     "filter_list_id": 1,
+     "text": "||adservice.google.com^"
+    }
+   ],
+   "status": "NOERROR",
+   "time": "2026-12-26T08:53:50.173076326Z",
+   "upstream": ""
+  },
+  {
+   "answer": [
+    {
+     "type": "A",
+     "value": "198.51.100.20",
+     "ttl": 170
+    }
+   ],
+   "answer_dnssec": false,
+   "cached": false,
+   "client": "10.8.0.2",
+   "client_proto": "",
+   "elapsedMs": "3.655494",
+   "question": {
+    "class": "IN",
+    "name": "docs.python.org",
+    "type": "A"
+   },
+   "reason": "NotFilteredNotFound",
+   "rules": [],
+   "status": "NOERROR",
+   "time": "2026-12-26T08:53:50.072677821Z",
+   "upstream": "https://cloudflare-dns.com:443/dns-query"
+  },
+  {
+   "answer": [
+    {
+     "type": "A",
+     "value": "0.0.0.0",
+     "ttl": 10
+    }
+   ],
+   "answer_dnssec": false,
+   "cached": false,
+   "client": "10.8.0.2",
+   "client_proto": "",
+   "elapsedMs": "0.324715",
+   "question": {
+    "class": "IN",
+    "name": "ads.yahoo.com",
+    "type": "A"
+   },
+   "reason": "FilteredBlackList",
+   "rules": [
+    {
+     "filter_list_id": 1,
+     "text": "||ads.yahoo.com^"
+    }
+   ],
+   "status": "NOERROR",
+   "time": "2026-12-26T08:53:39.829117061Z",
+   "upstream": ""
+  },
+  {
+   "answer": [
+    {
+     "type": "A",
+     "value": "203.0.113.20",
+     "ttl": 295
+    }
+   ],
+   "answer_dnssec": false,
+   "cached": false,
+   "client": "10.8.0.2",
+   "client_proto": "",
+   "elapsedMs": "7.532039",
+   "question": {
+    "class": "IN",
+    "name": "stackoverflow.com",
+    "type": "A"
+   },
+   "reason": "NotFilteredNotFound",
+   "rules": [],
+   "status": "NOERROR",
+   "time": "2026-12-26T08:53:39.013344903Z",
+   "upstream": "https://cloudflare-dns.com:443/dns-query"
+  },
+  {
+   "answer": [
+    {
+     "type": "CNAME",
+     "value": "time.apple.com",
+     "ttl": 58
+    },
+    {
+     "type": "A",
+     "value": "192.0.2.21",
+     "ttl": 8
+    }
+   ],
+   "answer_dnssec": false,
+   "cached": false,
+   "client": "10.8.0.2",
+   "client_proto": "",
+   "elapsedMs": "6.117253",
+   "question": {
+    "class": "IN",
+    "name": "www.bbc.co.uk",
+    "type": "A"
+   },
+   "reason": "NotFilteredNotFound",
+   "rules": [],
+   "status": "NOERROR",
+   "time": "2026-12-26T08:53:27.067867017Z",
+   "upstream": "https://cloudflare-dns.com:443/dns-query"
+  },
+  {
+   "answer": [
+    {
+     "type": "CNAME",
+     "value": "www.cloudflare.com",
+     "ttl": 120
+    },
+    {
+     "type": "CNAME",
+     "value": "registry.npmjs.org",
+     "ttl": 60
+    },
+    {
+     "type": "A",
+     "value": "198.51.100.21",
+     "ttl": 10
+    }
+   ],
+   "answer_dnssec": false,
+   "cached": false,
+   "client": "10.8.0.2",
+   "client_proto": "",
+   "elapsedMs": "4.8866179999999995",
+   "question": {
+    "class": "IN",
+    "name": "mesu.apple.com",
+    "type": "A"
+   },
+   "reason": "NotFilteredNotFound",
+   "rules": [],
+   "status": "NOERROR",
+   "time": "2026-12-26T08:53:19.371214602Z",
+   "upstream": "https://cloudflare-dns.com:443/dns-query"
+  },
+  {
+   "answer": [
+    {
+     "type": "A",
+     "value": "203.0.113.14",
+     "ttl": 182
+    },
+    {
+     "type": "A",
+     "value": "192.0.2.15",
+     "ttl": 182
+    },
+    {
+     "type": "A",
+     "value": "203.0.113.16",
+     "ttl": 182
+    },
+    {
+     "type": "A",
+     "value": "192.0.2.16",
+     "ttl": 182
+    },
+    {
+     "type": "A",
+     "value": "203.0.113.15",
+     "ttl": 182
+    },
+    {
+     "type": "A",
+     "value": "198.51.100.14",
+     "ttl": 182
+    },
+    {
+     "type": "A",
+     "value": "198.51.100.16",
+     "ttl": 182
+    },
+    {
+     "type": "A",
+     "value": "198.51.100.15",
+     "ttl": 182
+    }
+   ],
+   "answer_dnssec": false,
+   "cached": false,
+   "client": "10.8.0.2",
+   "client_proto": "",
+   "elapsedMs": "3.794645",
+   "question": {
+    "class": "IN",
+    "name": "slack.com",
+    "type": "A"
+   },
+   "reason": "NotFilteredNotFound",
+   "rules": [],
+   "status": "NOERROR",
+   "time": "2026-12-26T08:53:17.915113525Z",
+   "upstream": "https://cloudflare-dns.com:443/dns-query"
+  },
+  {
+   "answer": [
+    {
+     "type": "A",
+     "value": "203.0.113.21",
+     "ttl": 233
+    }
+   ],
+   "answer_dnssec": false,
+   "cached": false,
+   "client": "10.8.0.2",
+   "client_proto": "",
+   "elapsedMs": "6.8690310000000006",
+   "question": {
+    "class": "IN",
+    "name": "zoom.us",
+    "type": "A"
+   },
+   "reason": "NotFilteredNotFound",
+   "rules": [],
+   "status": "NOERROR",
+   "time": "2026-12-26T08:53:17.502143208Z",
+   "upstream": "https://cloudflare-dns.com:443/dns-query"
+  },
+  {
+   "answer": [
+    {
+     "type": "A",
+     "value": "0.0.0.0",
+     "ttl": 10
+    }
+   ],
+   "answer_dnssec": false,
+   "cached": false,
+   "client": "10.8.0.2",
+   "client_proto": "",
+   "elapsedMs": "0.083911",
+   "question": {
+    "class": "IN",
+    "name": "scorecardresearch.com",
+    "type": "A"
+   },
+   "reason": "FilteredBlackList",
+   "rules": [
+    {
+     "filter_list_id": 1,
+     "text": "||scorecardresearch.com^"
+    }
+   ],
+   "status": "NOERROR",
+   "time": "2026-12-26T08:53:16.275389573Z",
+   "upstream": ""
+  },
+  {
+   "answer": [
+    {
+     "type": "A",
+     "value": "192.0.2.22",
+     "ttl": 195
+    }
+   ],
+   "answer_dnssec": false,
+   "cached": false,
+   "client": "10.8.0.2",
+   "client_proto": "",
+   "elapsedMs": "3.357719",
+   "question": {
+    "class": "IN",
+    "name": "www.reddit.com",
+    "type": "A"
+   },
+   "reason": "NotFilteredNotFound",
+   "rules": [],
+   "status": "NOERROR",
+   "time": "2026-12-26T08:52:59.125240724Z",
+   "upstream": "https://cloudflare-dns.com:443/dns-query"
+  },
+  {
+   "answer": [
+    {
+     "type": "CNAME",
+     "value": "mail.google.com",
+     "ttl": 300
+    },
+    {
+     "type": "CNAME",
+     "value": "time.apple.com",
+     "ttl": 60
+    },
+    {
+     "type": "A",
+     "value": "198.51.100.22",
+     "ttl": 10
+    }
+   ],
+   "answer_dnssec": false,
+   "cached": false,
+   "client": "10.8.0.2",
+   "client_proto": "",
+   "elapsedMs": "10.294552",
+   "question": {
+    "class": "IN",
+    "name": "duckduckgo.com",
+    "type": "A"
+   },
+   "reason": "NotFilteredNotFound",
+   "rules": [],
+   "status": "NOERROR",
+   "time": "2026-12-26T08:52:57.40321781Z",
+   "upstream": "https://cloudflare-dns.com:443/dns-query"
+  },
+  {
+   "answer": [
+    {
+     "type": "A",
+     "value": "203.0.113.22",
+     "ttl": 93
+    }
+   ],
+   "answer_dnssec": false,
+   "cached": false,
+   "client": "10.8.0.2",
+   "client_proto": "",
+   "elapsedMs": "4.346420999999999",
+   "question": {
+    "class": "IN",
+    "name": "outlook.office365.com",
+    "type": "A"
+   },
+   "reason": "NotFilteredNotFound",
+   "rules": [],
+   "status": "NOERROR",
+   "time": "2026-12-26T08:52:44.772952787Z",
+   "upstream": "https://cloudflare-dns.com:443/dns-query"
+  },
+  {
+   "answer": [
+    {
+     "type": "A",
+     "value": "0.0.0.0",
+     "ttl": 10
+    }
+   ],
+   "answer_dnssec": false,
+   "cached": false,
+   "client": "10.8.0.2",
+   "client_proto": "",
+   "elapsedMs": "0.08904999999999999",
+   "question": {
+    "class": "IN",
+    "name": "googleadservices.com",
+    "type": "A"
+   },
+   "reason": "FilteredBlackList",
+   "rules": [
+    {
+     "filter_list_id": 1,
+     "text": "||googleadservices.com^"
+    }
+   ],
+   "status": "NOERROR",
+   "time": "2026-12-26T08:52:44.736636429Z",
+   "upstream": ""
+  },
+  {
+   "answer": [
+    {
+     "type": "A",
+     "value": "203.0.113.22",
+     "ttl": 60
+    }
+   ],
+   "answer_dnssec": false,
+   "cached": false,
+   "client": "10.8.0.2",
+   "client_proto": "",
+   "elapsedMs": "6.4611160000000005",
+   "question": {
+    "class": "IN",
+    "name": "objects.githubusercontent.com",
+    "type": "A"
+   },
+   "reason": "NotFilteredNotFound",
+   "rules": [],
+   "status": "NOERROR",
+   "time": "2026-12-26T08:52:44.052299256Z",
+   "upstream": "https://cloudflare-dns.com:443/dns-query"
+  },
+  {
+   "answer": [
+    {
+     "type": "A",
+     "value": "0.0.0.0",
+     "ttl": 10
+    }
+   ],
+   "answer_dnssec": false,
+   "cached": false,
+   "client": "10.8.0.2",
+   "client_proto": "",
+   "elapsedMs": "0.0743",
+   "question": {
+    "class": "IN",
+    "name": "app-measurement.com",
+    "type": "A"
+   },
+   "reason": "FilteredBlackList",
+   "rules": [
+    {
+     "filter_list_id": 1,
+     "text": "||app-measurement.com^"
+    }
+   ],
+   "status": "NOERROR",
+   "time": "2026-12-26T08:52:43.451709348Z",
+   "upstream": ""
+  },
+  {
+   "answer": [
+    {
+     "type": "A",
+     "value": "0.0.0.0",
+     "ttl": 10
+    }
+   ],
+   "answer_dnssec": false,
+   "cached": false,
+   "client": "10.8.0.2",
+   "client_proto": "",
+   "elapsedMs": "0.053989",
+   "question": {
+    "class": "IN",
+    "name": "googlesyndication.com",
+    "type": "A"
+   },
+   "reason": "FilteredBlackList",
+   "rules": [
+    {
+     "filter_list_id": 1,
+     "text": "||googlesyndication.com^"
+    }
+   ],
+   "status": "NOERROR",
+   "time": "2026-12-26T08:52:41.814741956Z",
+   "upstream": ""
+  },
+  {
+   "answer": [
+    {
+     "type": "A",
+     "value": "0.0.0.0",
+     "ttl": 10
+    }
+   ],
+   "answer_dnssec": false,
+   "cached": false,
+   "client": "10.8.0.2",
+   "client_proto": "",
+   "elapsedMs": "0.06989",
+   "question": {
+    "class": "IN",
+    "name": "adnxs.com",
+    "type": "A"
+   },
+   "reason": "FilteredBlackList",
+   "rules": [
+    {
+     "filter_list_id": 1,
+     "text": "||adnxs.com^"
+    }
+   ],
+   "status": "NOERROR",
+   "time": "2026-12-26T08:52:40.2045409Z",
+   "upstream": ""
+  },
+  {
+   "answer": [
+    {
+     "type": "A",
+     "value": "192.0.2.23",
+     "ttl": 247
+    },
+    {
+     "type": "A",
+     "value": "198.51.100.23",
+     "ttl": 247
+    },
+    {
+     "type": "A",
+     "value": "203.0.113.23",
+     "ttl": 247
+    },
+    {
+     "type": "A",
+     "value": "192.0.2.24",
+     "ttl": 247
+    },
+    {
+     "type": "A",
+     "value": "198.51.100.24",
+     "ttl": 247
+    },
+    {
+     "type": "A",
+     "value": "203.0.113.24",
+     "ttl": 247
+    },
+    {
+     "type": "A",
+     "value": "192.0.2.25",
+     "ttl": 247
+    },
+    {
+     "type": "A",
+     "value": "198.51.100.25",
+     "ttl": 247
+    }
+   ],
+   "answer_dnssec": false,
+   "cached": false,
+   "client": "10.8.0.2",
+   "client_proto": "",
+   "elapsedMs": "7.283956",
+   "question": {
+    "class": "IN",
+    "name": "update.code.visualstudio.com",
+    "type": "A"
+   },
+   "reason": "NotFilteredNotFound",
+   "rules": [],
+   "status": "NOERROR",
+   "time": "2026-12-26T08:52:39.835834052Z",
+   "upstream": "https://cloudflare-dns.com:443/dns-query"
+  },
+  {
+   "answer": [
+    {
+     "type": "A",
+     "value": "0.0.0.0",
+     "ttl": 10
+    }
+   ],
+   "answer_dnssec": false,
+   "cached": false,
+   "client": "10.8.0.2",
+   "client_proto": "",
+   "elapsedMs": "0.042531000000000006",
+   "question": {
+    "class": "IN",
+    "name": "criteo.com",
+    "type": "A"
+   },
+   "reason": "FilteredBlackList",
+   "rules": [
+    {
+     "filter_list_id": 1,
+     "text": "||criteo.com^"
+    }
+   ],
+   "status": "NOERROR",
+   "time": "2026-12-26T08:52:39.828960862Z",
+   "upstream": ""
+  },
+  {
+   "answer": [
+    {
+     "type": "A",
+     "value": "0.0.0.0",
+     "ttl": 10
+    }
+   ],
+   "answer_dnssec": false,
+   "cached": false,
+   "client": "10.8.0.2",
+   "client_proto": "",
+   "elapsedMs": "0.058411",
+   "question": {
+    "class": "IN",
+    "name": "ads.yahoo.com",
+    "type": "A"
+   },
+   "reason": "FilteredBlackList",
+   "rules": [
+    {
+     "filter_list_id": 1,
+     "text": "||ads.yahoo.com^"
+    }
+   ],
+   "status": "NOERROR",
+   "time": "2026-12-26T08:52:27.079165723Z",
+   "upstream": ""
+  },
+  {
+   "answer": [
+    {
+     "type": "A",
+     "value": "0.0.0.0",
+     "ttl": 10
+    }
+   ],
+   "answer_dnssec": false,
+   "cached": false,
+   "client": "10.8.0.2",
+   "client_proto": "",
+   "elapsedMs": "0.106271",
+   "question": {
+    "class": "IN",
+    "name": "adservice.google.com",
+    "type": "A"
+   },
+   "reason": "FilteredBlackList",
+   "rules": [
+    {
+     "filter_list_id": 1,
+     "text": "||adservice.google.com^"
+    }
+   ],
+   "status": "NOERROR",
+   "time": "2026-12-26T08:52:18.928676255Z",
+   "upstream": ""
+  },
+  {
+   "answer": [
+    {
+     "type": "CNAME",
+     "value": "brew.sh",
+     "ttl": 60
+    },
+    {
+     "type": "A",
+     "value": "203.0.113.25",
+     "ttl": 10
+    }
+   ],
+   "answer_dnssec": false,
+   "cached": false,
+   "client": "10.8.0.2",
+   "client_proto": "",
+   "elapsedMs": "10.625143999999999",
+   "question": {
+    "class": "IN",
+    "name": "www.cloudflare.com",
+    "type": "A"
+   },
+   "reason": "NotFilteredNotFound",
+   "rules": [],
+   "status": "NOERROR",
+   "time": "2026-12-26T08:52:13.95778771Z",
+   "upstream": "https://cloudflare-dns.com:443/dns-query"
+  },
+  {
+   "answer_dnssec": false,
+   "cached": false,
+   "client": "10.8.0.2",
+   "client_proto": "",
+   "elapsedMs": "7.294294",
+   "question": {
+    "class": "IN",
+    "name": "formulae.brew.sh",
+    "type": "AAAA"
+   },
+   "reason": "NotFilteredNotFound",
+   "rules": [],
+   "status": "NOERROR",
+   "time": "2026-12-26T08:52:00.960882155Z",
+   "upstream": "https://cloudflare-dns.com:443/dns-query"
+  },
+  {
+   "answer": [
+    {
+     "type": "A",
+     "value": "192.0.2.26",
+     "ttl": 20
+    }
+   ],
+   "answer_dnssec": false,
+   "cached": false,
+   "client": "10.8.0.2",
+   "client_proto": "",
+   "elapsedMs": "6.204613",
+   "question": {
+    "class": "IN",
+    "name": "formulae.brew.sh",
+    "type": "A"
+   },
+   "reason": "NotFilteredNotFound",
+   "rules": [],
+   "status": "NOERROR",
+   "time": "2026-12-26T08:52:00.959043285Z",
+   "upstream": "https://cloudflare-dns.com:443/dns-query"
+  },
+  {
+   "answer": [
+    {
+     "type": "A",
+     "value": "198.51.100.26",
+     "ttl": 300
+    },
+    {
+     "type": "A",
+     "value": "203.0.113.26",
+     "ttl": 300
+    },
+    {
+     "type": "A",
+     "value": "192.0.2.27",
+     "ttl": 300
+    },
+    {
+     "type": "A",
+     "value": "198.51.100.27",
+     "ttl": 300
+    },
+    {
+     "type": "A",
+     "value": "203.0.113.27",
+     "ttl": 300
+    },
+    {
+     "type": "A",
+     "value": "192.0.2.28",
+     "ttl": 300
+    },
+    {
+     "type": "A",
+     "value": "198.51.100.28",
+     "ttl": 300
+    },
+    {
+     "type": "A",
+     "value": "203.0.113.28",
+     "ttl": 300
+    }
+   ],
+   "answer_dnssec": false,
+   "cached": false,
+   "client": "10.8.0.2",
+   "client_proto": "",
+   "elapsedMs": "3.600451",
+   "question": {
+    "class": "IN",
+    "name": "ghcr.io",
+    "type": "A"
+   },
+   "reason": "NotFilteredNotFound",
+   "rules": [],
+   "status": "NOERROR",
+   "time": "2026-12-26T08:51:53.055053148Z",
+   "upstream": "https://cloudflare-dns.com:443/dns-query"
+  },
+  {
+   "answer": [
+    {
+     "type": "A",
+     "value": "0.0.0.0",
+     "ttl": 10
+    }
+   ],
+   "answer_dnssec": false,
+   "cached": false,
+   "client": "10.8.0.2",
+   "client_proto": "",
+   "elapsedMs": "0.109522",
+   "question": {
+    "class": "IN",
+    "name": "adnxs.com",
+    "type": "A"
+   },
+   "reason": "FilteredBlackList",
+   "rules": [
+    {
+     "filter_list_id": 1,
+     "text": "||adnxs.com^"
+    }
+   ],
+   "status": "NOERROR",
+   "time": "2026-12-26T08:51:39.821201003Z",
+   "upstream": ""
+  },
+  {
+   "answer": [
+    {
+     "type": "A",
+     "value": "192.0.2.29",
+     "ttl": 188
+    },
+    {
+     "type": "A",
+     "value": "198.51.100.29",
+     "ttl": 188
+    }
+   ],
+   "answer_dnssec": true,
+   "cached": false,
+   "client": "10.8.0.2",
+   "client_proto": "",
+   "elapsedMs": "4.699994",
+   "question": {
+    "class": "IN",
+    "name": "example.org",
+    "type": "A"
+   },
+   "reason": "NotFilteredNotFound",
+   "rules": [],
+   "status": "NOERROR",
+   "time": "2026-12-26T08:51:34.090749834Z",
+   "upstream": "https://cloudflare-dns.com:443/dns-query"
+  },
+  {
+   "answer": [
+    {
+     "type": "A",
+     "value": "0.0.0.0",
+     "ttl": 10
+    }
+   ],
+   "answer_dnssec": false,
+   "cached": false,
+   "client": "10.8.0.2",
+   "client_proto": "",
+   "elapsedMs": "0.048819999999999995",
+   "question": {
+    "class": "IN",
+    "name": "doubleclick.net",
+    "type": "A"
+   },
+   "reason": "FilteredBlackList",
+   "rules": [
+    {
+     "filter_list_id": 1,
+     "text": "||doubleclick.net^"
+    }
+   ],
+   "status": "NOERROR",
+   "time": "2026-12-26T08:51:34.086572686Z",
+   "upstream": ""
+  },
+  {
+   "answer": [
+    {
+     "type": "A",
+     "value": "203.0.113.29",
+     "ttl": 228
+    },
+    {
+     "type": "A",
+     "value": "192.0.2.30",
+     "ttl": 228
+    },
+    {
+     "type": "A",
+     "value": "198.51.100.30",
+     "ttl": 228
+    },
+    {
+     "type": "A",
+     "value": "203.0.113.30",
+     "ttl": 228
+    },
+    {
+     "type": "A",
+     "value": "192.0.2.31",
+     "ttl": 228
+    },
+    {
+     "type": "A",
+     "value": "198.51.100.31",
+     "ttl": 228
+    }
+   ],
+   "answer_dnssec": false,
+   "cached": false,
+   "client": "10.8.0.2",
+   "client_proto": "",
+   "elapsedMs": "5.042768000000001",
+   "question": {
+    "class": "IN",
+    "name": "www.theguardian.com",
+    "type": "A"
+   },
+   "reason": "NotFilteredNotFound",
+   "rules": [],
+   "status": "NOERROR",
+   "time": "2026-12-26T08:51:27.713794573Z",
+   "upstream": "https://cloudflare-dns.com:443/dns-query"
+  },
+  {
+   "answer": [
+    {
+     "type": "A",
+     "value": "203.0.113.31",
+     "ttl": 124
+    },
+    {
+     "type": "A",
+     "value": "192.0.2.32",
+     "ttl": 124
+    },
+    {
+     "type": "A",
+     "value": "198.51.100.32",
+     "ttl": 124
+    },
+    {
+     "type": "A",
+     "value": "203.0.113.32",
+     "ttl": 124
+    },
+    {
+     "type": "A",
+     "value": "192.0.2.33",
+     "ttl": 124
+    },
+    {
+     "type": "A",
+     "value": "198.51.100.33",
+     "ttl": 124
+    }
+   ],
+   "answer_dnssec": false,
+   "cached": false,
+   "client": "10.8.0.2",
+   "client_proto": "",
+   "elapsedMs": "3.564851",
+   "question": {
+    "class": "IN",
+    "name": "www.npr.org",
+    "type": "A"
+   },
+   "reason": "NotFilteredNotFound",
+   "rules": [],
+   "status": "NOERROR",
+   "time": "2026-12-26T08:51:27.672372034Z",
+   "upstream": "https://cloudflare-dns.com:443/dns-query"
+  },
+  {
+   "answer": [
+    {
+     "type": "CNAME",
+     "value": "configuration.apple.com",
+     "ttl": 235
+    },
+    {
+     "type": "CNAME",
+     "value": "ocsp.apple.com",
+     "ttl": 235
+    },
+    {
+     "type": "A",
+     "value": "192.0.2.14",
+     "ttl": 235
+    },
+    {
+     "type": "A",
+     "value": "203.0.113.13",
+     "ttl": 235
+    }
+   ],
+   "answer_dnssec": false,
+   "cached": false,
+   "client": "10.8.0.2",
+   "client_proto": "",
+   "elapsedMs": "6.614417",
+   "question": {
+    "class": "IN",
+    "name": "push.apple.com",
+    "type": "A"
+   },
+   "reason": "NotFilteredNotFound",
+   "rules": [],
+   "status": "NOERROR",
+   "time": "2026-12-26T08:51:26.524614181Z",
+   "upstream": "https://cloudflare-dns.com:443/dns-query"
+  },
+  {
+   "answer": [
+    {
+     "type": "A",
+     "value": "192.0.2.12",
+     "ttl": 146
+    },
+    {
+     "type": "A",
+     "value": "203.0.113.12",
+     "ttl": 146
+    },
+    {
+     "type": "A",
+     "value": "203.0.113.10",
+     "ttl": 146
+    },
+    {
+     "type": "A",
+     "value": "198.51.100.10",
+     "ttl": 146
+    },
+    {
+     "type": "A",
+     "value": "198.51.100.11",
+     "ttl": 146
+    },
+    {
+     "type": "A",
+     "value": "192.0.2.11",
+     "ttl": 146
+    },
+    {
+     "type": "A",
+     "value": "203.0.113.11",
+     "ttl": 146
+    },
+    {
+     "type": "A",
+     "value": "198.51.100.12",
+     "ttl": 146
+    }
+   ],
+   "answer_dnssec": false,
+   "cached": false,
+   "client": "10.8.0.2",
+   "client_proto": "",
+   "elapsedMs": "4.963528",
+   "question": {
+    "class": "IN",
+    "name": "api.github.com",
+    "type": "A"
+   },
+   "reason": "NotFilteredNotFound",
+   "rules": [],
+   "status": "NOERROR",
+   "time": "2026-12-26T08:51:25.006883554Z",
+   "upstream": "https://cloudflare-dns.com:443/dns-query"
+  },
+  {
+   "answer": [
+    {
+     "type": "CNAME",
+     "value": "web.whatsapp.com",
+     "ttl": 50
+    },
+    {
+     "type": "A",
+     "value": "203.0.113.33",
+     "ttl": 50
+    },
+    {
+     "type": "A",
+     "value": "192.0.2.34",
+     "ttl": 50
+    },
+    {
+     "type": "A",
+     "value": "198.51.100.34",
+     "ttl": 50
+    },
+    {
+     "type": "A",
+     "value": "203.0.113.34",
+     "ttl": 50
+    },
+    {
+     "type": "A",
+     "value": "192.0.2.35",
+     "ttl": 50
+    },
+    {
+     "type": "A",
+     "value": "198.51.100.35",
+     "ttl": 50
+    },
+    {
+     "type": "A",
+     "value": "203.0.113.35",
+     "ttl": 50
+    },
+    {
+     "type": "A",
+     "value": "192.0.2.36",
+     "ttl": 50
+    }
+   ],
+   "answer_dnssec": false,
+   "cached": false,
+   "client": "10.8.0.2",
+   "client_proto": "",
+   "elapsedMs": "7.82911",
+   "question": {
+    "class": "IN",
+    "name": "www.wikipedia.org",
+    "type": "A"
+   },
+   "reason": "NotFilteredNotFound",
+   "rules": [],
+   "status": "NOERROR",
+   "time": "2026-12-26T08:51:23.068633531Z",
+   "upstream": "https://cloudflare-dns.com:443/dns-query"
+  },
+  {
+   "answer": [
+    {
+     "type": "A",
+     "value": "0.0.0.0",
+     "ttl": 10
+    }
+   ],
+   "answer_dnssec": false,
+   "cached": false,
+   "client": "10.8.0.2",
+   "client_proto": "",
+   "elapsedMs": "0.173372",
+   "question": {
+    "class": "IN",
+    "name": "taboola.com",
+    "type": "A"
+   },
+   "reason": "FilteredBlackList",
+   "rules": [
+    {
+     "filter_list_id": 1,
+     "text": "||taboola.com^"
+    }
+   ],
+   "status": "NOERROR",
+   "time": "2026-12-26T08:51:23.055948305Z",
+   "upstream": ""
+  },
+  {
+   "answer": [
+    {
+     "type": "A",
+     "value": "192.0.2.30",
+     "ttl": 300
+    },
+    {
+     "type": "A",
+     "value": "198.51.100.31",
+     "ttl": 300
+    },
+    {
+     "type": "A",
+     "value": "198.51.100.30",
+     "ttl": 300
+    },
+    {
+     "type": "A",
+     "value": "203.0.113.30",
+     "ttl": 300
+    },
+    {
+     "type": "A",
+     "value": "203.0.113.29",
+     "ttl": 300
+    },
+    {
+     "type": "A",
+     "value": "192.0.2.31",
+     "ttl": 300
+    }
+   ],
+   "answer_dnssec": false,
+   "cached": false,
+   "client": "10.8.0.2",
+   "client_proto": "",
+   "elapsedMs": "9.089834999999999",
+   "question": {
+    "class": "IN",
+    "name": "cdn.jsdelivr.net",
+    "type": "A"
+   },
+   "reason": "NotFilteredNotFound",
+   "rules": [],
+   "status": "NOERROR",
+   "time": "2026-12-26T08:51:22.895152841Z",
+   "upstream": "https://cloudflare-dns.com:443/dns-query"
+  },
+  {
+   "answer_dnssec": false,
+   "cached": false,
+   "client": "10.8.0.2",
+   "client_proto": "",
+   "elapsedMs": "7.812089",
+   "question": {
+    "class": "IN",
+    "name": "cdn.jsdelivr.net",
+    "type": "HTTPS"
+   },
+   "reason": "NotFilteredNotFound",
+   "rules": [],
+   "status": "NOERROR",
+   "time": "2026-12-26T08:51:22.894531784Z",
+   "upstream": "https://cloudflare-dns.com:443/dns-query"
+  },
+  {
+   "answer": [
+    {
+     "type": "A",
+     "value": "203.0.113.22",
+     "ttl": 174
+    }
+   ],
+   "answer_dnssec": false,
+   "cached": false,
+   "client": "10.8.0.2",
+   "client_proto": "",
+   "elapsedMs": "13.133741",
+   "question": {
+    "class": "IN",
+    "name": "site48.example",
+    "type": "A"
+   },
+   "reason": "NotFilteredNotFound",
+   "rules": [],
+   "status": "NOERROR",
+   "time": "2026-12-26T08:51:20.346127665Z",
+   "upstream": "https://cloudflare-dns.com:443/dns-query"
+  },
+  {
+   "answer": [
+    {
+     "type": "A",
+     "value": "0.0.0.0",
+     "ttl": 10
+    }
+   ],
+   "answer_dnssec": false,
+   "cached": false,
+   "client": "10.8.0.2",
+   "client_proto": "",
+   "elapsedMs": "0.088672",
+   "question": {
+    "class": "IN",
+    "name": "outbrain.com",
+    "type": "A"
+   },
+   "reason": "FilteredBlackList",
+   "rules": [
+    {
+     "filter_list_id": 1,
+     "text": "||outbrain.com^"
+    }
+   ],
+   "status": "NOERROR",
+   "time": "2026-12-26T08:51:16.325669165Z",
+   "upstream": ""
+  },
+  {
+   "answer": [
+    {
+     "type": "A",
+     "value": "198.51.100.36",
+     "ttl": 107
+    },
+    {
+     "type": "A",
+     "value": "203.0.113.36",
+     "ttl": 107
+    }
+   ],
+   "answer_dnssec": false,
+   "cached": false,
+   "client": "10.8.0.2",
+   "client_proto": "",
+   "elapsedMs": "4.395372",
+   "question": {
+    "class": "IN",
+    "name": "site50.example",
+    "type": "A"
+   },
+   "reason": "NotFilteredNotFound",
+   "rules": [],
+   "status": "NOERROR",
+   "time": "2026-12-26T08:51:16.167956127Z",
+   "upstream": "https://cloudflare-dns.com:443/dns-query"
+  },
+  {
+   "answer": [
+    {
+     "type": "CNAME",
+     "value": "site52.example",
+     "ttl": 300
+    },
+    {
+     "type": "A",
+     "value": "192.0.2.37",
+     "ttl": 300
+    },
+    {
+     "type": "A",
+     "value": "198.51.100.37",
+     "ttl": 300
+    },
+    {
+     "type": "A",
+     "value": "203.0.113.37",
+     "ttl": 300
+    }
+   ],
+   "answer_dnssec": false,
+   "cached": false,
+   "client": "10.8.0.2",
+   "client_proto": "",
+   "elapsedMs": "9.322847000000001",
+   "question": {
+    "class": "IN",
+    "name": "site51.example",
+    "type": "A"
+   },
+   "reason": "NotFilteredNotFound",
+   "rules": [],
+   "status": "NOERROR",
+   "time": "2026-12-26T08:51:11.968959465Z",
+   "upstream": "https://cloudflare-dns.com:443/dns-query"
+  },
+  {
+   "answer": [
+    {
+     "type": "CNAME",
+     "value": "site54.example",
+     "ttl": 264
+    },
+    {
+     "type": "A",
+     "value": "192.0.2.38",
+     "ttl": 24
+    },
+    {
+     "type": "A",
+     "value": "198.51.100.38",
+     "ttl": 24
+    },
+    {
+     "type": "A",
+     "value": "203.0.113.38",
+     "ttl": 24
+    },
+    {
+     "type": "A",
+     "value": "192.0.2.39",
+     "ttl": 24
+    }
+   ],
+   "answer_dnssec": false,
+   "cached": false,
+   "client": "10.8.0.2",
+   "client_proto": "",
+   "elapsedMs": "4.496881999999999",
+   "question": {
+    "class": "IN",
+    "name": "site53.example",
+    "type": "A"
+   },
+   "reason": "NotFilteredNotFound",
+   "rules": [],
+   "status": "NOERROR",
+   "time": "2026-12-26T08:51:11.612978416Z",
+   "upstream": "https://cloudflare-dns.com:443/dns-query"
+  },
+  {
+   "answer": [
+    {
+     "type": "A",
+     "value": "192.0.2.39",
+     "ttl": 22
+    },
+    {
+     "type": "A",
+     "value": "192.0.2.38",
+     "ttl": 22
+    },
+    {
+     "type": "A",
+     "value": "198.51.100.38",
+     "ttl": 22
+    },
+    {
+     "type": "A",
+     "value": "203.0.113.38",
+     "ttl": 22
+    }
+   ],
+   "answer_dnssec": false,
+   "cached": false,
+   "client": "10.8.0.2",
+   "client_proto": "",
+   "elapsedMs": "4.773055",
+   "question": {
+    "class": "IN",
+    "name": "site55.example",
+    "type": "A"
+   },
+   "reason": "NotFilteredNotFound",
+   "rules": [],
+   "status": "NOERROR",
+   "time": "2026-12-26T08:51:11.427274684Z",
+   "upstream": "https://cloudflare-dns.com:443/dns-query"
+  },
+  {
+   "answer": [
+    {
+     "type": "A",
+     "value": "0.0.0.0",
+     "ttl": 10
+    }
+   ],
+   "answer_dnssec": false,
+   "cached": false,
+   "client": "10.8.0.2",
+   "client_proto": "",
+   "elapsedMs": "0.07037099999999999",
+   "question": {
+    "class": "IN",
+    "name": "amazon-adsystem.com",
+    "type": "A"
+   },
+   "reason": "FilteredBlackList",
+   "rules": [
+    {
+     "filter_list_id": 1,
+     "text": "||amazon-adsystem.com^"
+    }
+   ],
+   "status": "NOERROR",
+   "time": "2026-12-26T08:51:11.423544092Z",
+   "upstream": ""
+  },
+  {
+   "answer": [
+    {
+     "type": "A",
+     "value": "198.51.100.39",
+     "ttl": 155
+    },
+    {
+     "type": "A",
+     "value": "203.0.113.39",
+     "ttl": 155
+    }
+   ],
+   "answer_dnssec": false,
+   "cached": false,
+   "client": "10.8.0.2",
+   "client_proto": "",
+   "elapsedMs": "4.8325260000000005",
+   "question": {
+    "class": "IN",
+    "name": "site57.example",
+    "type": "A"
+   },
+   "reason": "NotFilteredNotFound",
+   "rules": [],
+   "status": "NOERROR",
+   "time": "2026-12-26T08:51:11.281528021Z",
+   "upstream": "https://cloudflare-dns.com:443/dns-query"
+  },
+  {
+   "answer": [
+    {
+     "type": "A",
+     "value": "192.0.2.40",
+     "ttl": 60
+    }
+   ],
+   "answer_dnssec": false,
+   "cached": false,
+   "client": "10.8.0.2",
+   "client_proto": "",
+   "elapsedMs": "7.0331600000000005",
+   "question": {
+    "class": "IN",
+    "name": "site58.example",
+    "type": "A"
+   },
+   "reason": "NotFilteredNotFound",
+   "rules": [],
+   "status": "NOERROR",
+   "time": "2026-12-26T08:51:11.084587868Z",
+   "upstream": "https://cloudflare-dns.com:443/dns-query"
+  },
+  {
+   "answer": [
+    {
+     "type": "CNAME",
+     "value": "site60.example",
+     "ttl": 41
+    },
+    {
+     "type": "A",
+     "value": "198.51.100.40",
+     "ttl": 41
+    },
+    {
+     "type": "A",
+     "value": "203.0.113.40",
+     "ttl": 41
+    }
+   ],
+   "answer_dnssec": false,
+   "cached": false,
+   "client": "10.8.0.2",
+   "client_proto": "",
+   "elapsedMs": "5.518013000000001",
+   "question": {
+    "class": "IN",
+    "name": "site59.example",
+    "type": "A"
+   },
+   "reason": "NotFilteredNotFound",
+   "rules": [],
+   "status": "NOERROR",
+   "time": "2026-12-26T08:51:11.083938501Z",
+   "upstream": "https://cloudflare-dns.com:443/dns-query"
+  },
+  {
+   "answer": [
+    {
+     "type": "A",
+     "value": "192.0.2.41",
+     "ttl": 25
+    },
+    {
+     "type": "A",
+     "value": "198.51.100.41",
+     "ttl": 25
+    }
+   ],
+   "answer_dnssec": false,
+   "cached": false,
+   "client": "10.8.0.2",
+   "client_proto": "",
+   "elapsedMs": "4.702794",
+   "question": {
+    "class": "IN",
+    "name": "site61.example",
+    "type": "A"
+   },
+   "reason": "NotFilteredNotFound",
+   "rules": [],
+   "status": "NOERROR",
+   "time": "2026-12-26T08:51:11.082520795Z",
+   "upstream": "https://cloudflare-dns.com:443/dns-query"
+  },
+  {
+   "answer": [
+    {
+     "type": "A",
+     "value": "203.0.113.41",
+     "ttl": 300
+    },
+    {
+     "type": "A",
+     "value": "192.0.2.42",
+     "ttl": 300
+    }
+   ],
+   "answer_dnssec": false,
+   "cached": false,
+   "client": "10.8.0.2",
+   "client_proto": "",
+   "elapsedMs": "6.890718",
+   "question": {
+    "class": "IN",
+    "name": "site62.example",
+    "type": "A"
+   },
+   "reason": "NotFilteredNotFound",
+   "rules": [],
+   "status": "NOERROR",
+   "time": "2026-12-26T08:51:10.991041245Z",
+   "upstream": "https://cloudflare-dns.com:443/dns-query"
+  },
+  {
+   "answer": [
+    {
+     "type": "CNAME",
+     "value": "site64.example",
+     "ttl": 290
+    },
+    {
+     "type": "A",
+     "value": "192.0.2.39",
+     "ttl": 50
+    },
+    {
+     "type": "A",
+     "value": "192.0.2.38",
+     "ttl": 50
+    },
+    {
+     "type": "A",
+     "value": "198.51.100.38",
+     "ttl": 50
+    },
+    {
+     "type": "A",
+     "value": "203.0.113.38",
+     "ttl": 50
+    }
+   ],
+   "answer_dnssec": false,
+   "cached": false,
+   "client": "10.8.0.2",
+   "client_proto": "",
+   "elapsedMs": "4.712115",
+   "question": {
+    "class": "IN",
+    "name": "site63.example",
+    "type": "A"
+   },
+   "reason": "NotFilteredNotFound",
+   "rules": [],
+   "status": "NOERROR",
+   "time": "2026-12-26T08:51:10.988740938Z",
+   "upstream": "https://cloudflare-dns.com:443/dns-query"
+  },
+  {
+   "answer": [
+    {
+     "type": "CNAME",
+     "value": "site66.example",
+     "ttl": 54
+    },
+    {
+     "type": "A",
+     "value": "198.51.100.42",
+     "ttl": 294
+    },
+    {
+     "type": "A",
+     "value": "203.0.113.42",
+     "ttl": 294
+    }
+   ],
+   "answer_dnssec": false,
+   "cached": false,
+   "client": "10.8.0.2",
+   "client_proto": "",
+   "elapsedMs": "4.860736",
+   "question": {
+    "class": "IN",
+    "name": "site65.example",
+    "type": "A"
+   },
+   "reason": "NotFilteredNotFound",
+   "rules": [],
+   "status": "NOERROR",
+   "time": "2026-12-26T08:51:10.988577846Z",
+   "upstream": "https://cloudflare-dns.com:443/dns-query"
+  },
+  {
+   "answer": [
+    {
+     "type": "A",
+     "value": "0.0.0.0",
+     "ttl": 10
+    }
+   ],
+   "answer_dnssec": false,
+   "cached": false,
+   "client": "10.8.0.2",
+   "client_proto": "",
+   "elapsedMs": "0.070171",
+   "question": {
+    "class": "IN",
+    "name": "scorecardresearch.com",
+    "type": "A"
+   },
+   "reason": "FilteredBlackList",
+   "rules": [
+    {
+     "filter_list_id": 1,
+     "text": "||scorecardresearch.com^"
+    }
+   ],
+   "status": "NOERROR",
+   "time": "2026-12-26T08:50:59.074132445Z",
+   "upstream": ""
+  },
+  {
+   "answer": [
+    {
+     "type": "A",
+     "value": "192.0.2.43",
+     "ttl": 295
+    }
+   ],
+   "answer_dnssec": false,
+   "cached": false,
+   "client": "10.8.0.2",
+   "client_proto": "",
+   "elapsedMs": "6.820008",
+   "question": {
+    "class": "IN",
+    "name": "ifconfig.me",
+    "type": "A"
+   },
+   "reason": "NotFilteredNotFound",
+   "rules": [],
+   "status": "NOERROR",
+   "time": "2026-12-26T08:50:45.971705121Z",
+   "upstream": "https://cloudflare-dns.com:443/dns-query"
+  },
+  {
+   "answer": [
+    {
+     "type": "A",
+     "value": "192.0.2.29",
+     "ttl": 46
+    },
+    {
+     "type": "A",
+     "value": "198.51.100.29",
+     "ttl": 46
+    }
+   ],
+   "answer_dnssec": true,
+   "cached": false,
+   "client": "10.8.0.2",
+   "client_proto": "",
+   "elapsedMs": "8.146274",
+   "question": {
+    "class": "IN",
+    "name": "example.org",
+    "type": "A"
+   },
+   "reason": "NotFilteredNotFound",
+   "rules": [],
+   "status": "NOERROR",
+   "time": "2026-12-26T08:50:45.156068461Z",
+   "upstream": "https://cloudflare-dns.com:443/dns-query"
+  },
+  {
+   "answer": [
+    {
+     "type": "A",
+     "value": "0.0.0.0",
+     "ttl": 10
+    }
+   ],
+   "answer_dnssec": false,
+   "cached": false,
+   "client": "10.8.0.2",
+   "client_proto": "",
+   "elapsedMs": "0.06890099999999999",
+   "question": {
+    "class": "IN",
+    "name": "doubleclick.net",
+    "type": "A"
+   },
+   "reason": "FilteredBlackList",
+   "rules": [
+    {
+     "filter_list_id": 1,
+     "text": "||doubleclick.net^"
+    }
+   ],
+   "status": "NOERROR",
+   "time": "2026-12-26T08:50:45.147521672Z",
+   "upstream": ""
+  },
+  {
+   "answer": [
+    {
+     "type": "A",
+     "value": "0.0.0.0",
+     "ttl": 10
+    }
+   ],
+   "answer_dnssec": false,
+   "cached": false,
+   "client": "10.8.0.2",
+   "client_proto": "",
+   "elapsedMs": "0.017580000000000002",
+   "question": {
+    "class": "IN",
+    "name": "adnxs.com",
+    "type": "A"
+   },
+   "reason": "FilteredBlackList",
+   "rules": [
+    {
+     "filter_list_id": 1,
+     "text": "||adnxs.com^"
+    }
+   ],
+   "status": "NOERROR",
+   "time": "2026-12-26T08:50:39.815512062Z",
+   "upstream": ""
+  },
+  {
+   "answer": [
+    {
+     "type": "A",
+     "value": "0.0.0.0",
+     "ttl": 10
+    }
+   ],
+   "answer_dnssec": false,
+   "cached": false,
+   "client": "10.8.0.2",
+   "client_proto": "",
+   "elapsedMs": "0.056091999999999996",
+   "question": {
+    "class": "IN",
+    "name": "ads.yahoo.com",
+    "type": "A"
+   },
+   "reason": "FilteredBlackList",
+   "rules": [
+    {
+     "filter_list_id": 1,
+     "text": "||ads.yahoo.com^"
+    }
+   ],
+   "status": "NOERROR",
+   "time": "2026-12-26T08:50:39.814704523Z",
+   "upstream": ""
+  },
+  {
+   "answer": [
+    {
+     "type": "A",
+     "value": "0.0.0.0",
+     "ttl": 10
+    }
+   ],
+   "answer_dnssec": false,
+   "cached": false,
+   "client": "10.8.0.2",
+   "client_proto": "",
+   "elapsedMs": "0.06175",
+   "question": {
+    "class": "IN",
+    "name": "criteo.com",
+    "type": "A"
+   },
+   "reason": "FilteredBlackList",
+   "rules": [
+    {
+     "filter_list_id": 1,
+     "text": "||criteo.com^"
+    }
+   ],
+   "status": "NOERROR",
+   "time": "2026-12-26T08:50:39.236706015Z",
+   "upstream": ""
+  },
+  {
+   "answer": [
+    {
+     "type": "CNAME",
+     "value": "www.cloudflare.com",
+     "ttl": 112
+    },
+    {
+     "type": "CNAME",
+     "value": "site67.example",
+     "ttl": 52
+    },
+    {
+     "type": "A",
+     "value": "198.51.100.43",
+     "ttl": 2
+    }
+   ],
+   "answer_dnssec": false,
+   "cached": false,
+   "client": "10.8.0.2",
+   "client_proto": "",
+   "elapsedMs": "5.036178",
+   "question": {
+    "class": "IN",
+    "name": "mesu.apple.com",
+    "type": "A"
+   },
+   "reason": "NotFilteredNotFound",
+   "rules": [],
+   "status": "NOERROR",
+   "time": "2026-12-26T08:50:37.698836687Z",
+   "upstream": "https://cloudflare-dns.com:443/dns-query"
+  },
+  {
+   "answer": [
+    {
+     "type": "A",
+     "value": "203.0.113.43",
+     "ttl": 300
+    },
+    {
+     "type": "A",
+     "value": "192.0.2.44",
+     "ttl": 300
+    },
+    {
+     "type": "A",
+     "value": "198.51.100.44",
+     "ttl": 300
+    },
+    {
+     "type": "A",
+     "value": "203.0.113.44",
+     "ttl": 300
+    }
+   ],
+   "answer_dnssec": false,
+   "cached": false,
+   "client": "10.8.0.2",
+   "client_proto": "",
+   "elapsedMs": "8.661328",
+   "question": {
+    "class": "IN",
+    "name": "site68.example",
+    "type": "A"
+   },
+   "reason": "NotFilteredNotFound",
+   "rules": [],
+   "status": "NOERROR",
+   "time": "2026-12-26T08:50:17.072433214Z",
+   "upstream": "https://cloudflare-dns.com:443/dns-query"
+  },
+  {
+   "answer_dnssec": false,
+   "cached": false,
+   "client": "10.8.0.2",
+   "client_proto": "",
+   "elapsedMs": "7.95515",
+   "question": {
+    "class": "IN",
+    "name": "site68.example",
+    "type": "HTTPS"
+   },
+   "reason": "NotFilteredNotFound",
+   "rules": [],
+   "status": "NOERROR",
+   "time": "2026-12-26T08:50:17.071258261Z",
+   "upstream": "https://cloudflare-dns.com:443/dns-query"
+  },
+  {
+   "answer": [
+    {
+     "type": "A",
+     "value": "192.0.2.45",
+     "ttl": 300
+    }
+   ],
+   "answer_dnssec": false,
+   "cached": false,
+   "client": "10.8.0.2",
+   "client_proto": "",
+   "elapsedMs": "4.170946",
+   "question": {
+    "class": "IN",
+    "name": "site69.example",
+    "type": "A"
+   },
+   "reason": "NotFilteredNotFound",
+   "rules": [],
+   "status": "NOERROR",
+   "time": "2026-12-26T08:49:58.144873489Z",
+   "upstream": "https://cloudflare-dns.com:443/dns-query"
+  },
+  {
+   "answer": [
+    {
+     "type": "A",
+     "value": "198.51.100.45",
+     "ttl": 3600
+    },
+    {
+     "type": "A",
+     "value": "203.0.113.45",
+     "ttl": 3600
+    },
+    {
+     "type": "A",
+     "value": "192.0.2.46",
+     "ttl": 3600
+    },
+    {
+     "type": "A",
+     "value": "198.51.100.46",
+     "ttl": 3600
+    }
+   ],
+   "answer_dnssec": false,
+   "cached": false,
+   "client": "10.8.0.2",
+   "client_proto": "",
+   "elapsedMs": "49.130845",
+   "question": {
+    "class": "IN",
+    "name": "site70.example",
+    "type": "A"
+   },
+   "reason": "NotFilteredNotFound",
+   "rules": [],
+   "status": "NOERROR",
+   "time": "2026-12-26T08:49:52.374905767Z",
+   "upstream": "https://cloudflare-dns.com:443/dns-query"
+  },
+  {
+   "answer": [
+    {
+     "type": "CNAME",
+     "value": "pypi.org",
+     "ttl": 55
+    },
+    {
+     "type": "CNAME",
+     "value": "files.pythonhosted.org",
+     "ttl": 55
+    },
+    {
+     "type": "A",
+     "value": "192.0.2.20",
+     "ttl": 55
+    },
+    {
+     "type": "A",
+     "value": "203.0.113.19",
+     "ttl": 55
+    }
+   ],
+   "answer_dnssec": false,
+   "cached": false,
+   "client": "10.8.0.2",
+   "client_proto": "",
+   "elapsedMs": "5.376471",
+   "question": {
+    "class": "IN",
+    "name": "i.ytimg.com",
+    "type": "A"
+   },
+   "reason": "NotFilteredNotFound",
+   "rules": [],
+   "status": "NOERROR",
+   "time": "2026-12-26T08:49:51.014088664Z",
+   "upstream": "https://cloudflare-dns.com:443/dns-query"
+  },
+  {
+   "answer": [
+    {
+     "type": "A",
+     "value": "203.0.113.46",
+     "ttl": 280
+    }
+   ],
+   "answer_dnssec": false,
+   "cached": false,
+   "client": "10.8.0.2",
+   "client_proto": "",
+   "elapsedMs": "6.555402999999999",
+   "question": {
+    "class": "IN",
+    "name": "site71.example",
+    "type": "A"
+   },
+   "reason": "NotFilteredNotFound",
+   "rules": [],
+   "status": "NOERROR",
+   "time": "2026-12-26T08:49:49.672282265Z",
+   "upstream": "https://cloudflare-dns.com:443/dns-query"
+  },
+  {
+   "answer": [
+    {
+     "type": "A",
+     "value": "192.0.2.47",
+     "ttl": 60
+    }
+   ],
+   "answer_dnssec": false,
+   "cached": false,
+   "client": "10.8.0.2",
+   "client_proto": "",
+   "elapsedMs": "104.397498",
+   "question": {
+    "class": "IN",
+    "name": "site72.example",
+    "type": "A"
+   },
+   "reason": "NotFilteredNotFound",
+   "rules": [],
+   "status": "NOERROR",
+   "time": "2026-12-26T08:49:49.202848134Z",
+   "upstream": "https://cloudflare-dns.com:443/dns-query"
+  },
+  {
+   "answer": [
+    {
+     "type": "A",
+     "value": "198.51.100.47",
+     "ttl": 60
+    }
+   ],
+   "answer_dnssec": false,
+   "cached": false,
+   "client": "10.8.0.2",
+   "client_proto": "",
+   "elapsedMs": "10.073334",
+   "question": {
+    "class": "IN",
+    "name": "site73.example",
+    "type": "A"
+   },
+   "reason": "NotFilteredNotFound",
+   "rules": [],
+   "status": "NOERROR",
+   "time": "2026-12-26T08:49:47.800727636Z",
+   "upstream": "https://cloudflare-dns.com:443/dns-query"
+  },
+  {
+   "answer": [
+    {
+     "type": "A",
+     "value": "203.0.113.47",
+     "ttl": 300
+    },
+    {
+     "type": "A",
+     "value": "192.0.2.48",
+     "ttl": 300
+    }
+   ],
+   "answer_dnssec": false,
+   "cached": false,
+   "client": "10.8.0.2",
+   "client_proto": "",
+   "elapsedMs": "12.937285",
+   "question": {
+    "class": "IN",
+    "name": "site74.example",
+    "type": "A"
+   },
+   "reason": "NotFilteredNotFound",
+   "rules": [],
+   "status": "NOERROR",
+   "time": "2026-12-26T08:49:47.296424778Z",
+   "upstream": "https://cloudflare-dns.com:443/dns-query"
+  },
+  {
+   "answer": [
+    {
+     "type": "A",
+     "value": "198.51.100.48",
+     "ttl": 83898
+    }
+   ],
+   "answer_dnssec": false,
+   "cached": false,
+   "client": "10.8.0.2",
+   "client_proto": "",
+   "elapsedMs": "8.379052999999999",
+   "question": {
+    "class": "IN",
+    "name": "site75.example",
+    "type": "A"
+   },
+   "reason": "NotFilteredNotFound",
+   "rules": [],
+   "status": "NOERROR",
+   "time": "2026-12-26T08:49:45.886838909Z",
+   "upstream": "https://cloudflare-dns.com:443/dns-query"
+  },
+  {
+   "answer": [
+    {
+     "type": "A",
+     "value": "203.0.113.48",
+     "ttl": 123
+    }
+   ],
+   "answer_dnssec": false,
+   "cached": false,
+   "client": "10.8.0.2",
+   "client_proto": "",
+   "elapsedMs": "4.754564",
+   "question": {
+    "class": "IN",
+    "name": "site76.example",
+    "type": "A"
+   },
+   "reason": "NotFilteredNotFound",
+   "rules": [],
+   "status": "NOERROR",
+   "time": "2026-12-26T08:49:45.428240757Z",
+   "upstream": "https://cloudflare-dns.com:443/dns-query"
+  }
+ ],
+ "oldest": "2026-12-26T08:49:45.428240757Z"
+}

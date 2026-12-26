@@ -1,0 +1,17 @@
+Disconnected
+Extended Status <dictionary> {
+  ConnectionStatistics : <dictionary> {
+    ConnectCount : 8
+    ConnectedCount : 8
+    DisconnectedCount : 8
+    MaxConnectTime : 9056
+  }
+  IsPrimaryInterface : 0
+  LastStatusChangeTime : 12/26/2026 12:30:37
+  NEStatus : 1
+  SessionState : 1
+  Status : 0
+  VPN : <dictionary> {
+    LastCause : 1
+  }
+}
