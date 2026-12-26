@@ -89,7 +89,7 @@ Demo mode replays captured server output through the same code as the real panel
 ./panel/run.sh --test
 ```
 
-**[mac]** Runs the unit tests: the parsers against real captures, each security check with attack-shaped requests, and the job runner. Ends with `OK` (246 tests at the time of writing).
+**[mac]** Runs the unit tests: the parsers against real captures, each security check with attack-shaped requests, and the job runner. Ends with `OK` (270 tests at the time of writing).
 
 ## 9.5 Install the agent on the server
 
