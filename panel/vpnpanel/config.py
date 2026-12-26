@@ -112,3 +112,16 @@ SSH_BACKOFF_MAX_S = 120.0
 # every 5 min / hourly, so polling faster would show nothing new.
 HC_INTERVAL_S = 300.0
 HC_BACKOFF_MAX_S = 1800.0
+
+# Background pace (menu-bar app, no visible tab). The menu bar answers one question, "is it all
+# right?", so it needs the tunnel state and the health checks, not 2-second sparklines. Each
+# GET /api/glance renews a lease; when the app stops asking (quit, crash, Mac asleep) polling stops.
+BG_LEASE_S = 45.0                     # the app asks every 10 s: 4 missed polls before we give up
+BG_FAST_S = 10.0                      # scutil + ping + netstat: Mac-local, ping is one ICMP to 10.8.0.1
+BG_SLOW_LOOP_S = 60.0
+BG_LIVE_S = 60.0                      # agent `live` (~5 ms): handshake age
+BG_STATUS_S = 300.0                   # agent `status` (~160 ms on a 1-vCPU VPS): 0.05% of the CPU averaged
+BG_AGH_S = 60.0                       # AdGuard status + stats: shows a pause and the blocked share
+BG_SLOW_TIER_S = 10800.0              # agent `slow` every 3 h: its two test queries land in AdGuard's stats,
+                                      # and the app may run all day (48 runs/day would skew blocked %)
+BG_EXIT_IP_S = 1800.0                 # ifconfig.me: an outside service, and a glance doesn't need it often

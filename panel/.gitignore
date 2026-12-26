@@ -4,3 +4,4 @@ __pycache__/
 speedtests.jsonl
 speedtests.tmp
 settings.json
+macapp/build.noindex/

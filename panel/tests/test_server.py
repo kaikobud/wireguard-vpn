@@ -133,6 +133,21 @@ class ServerTests(unittest.TestCase):
         self.assertIn("\tdemo\ttunnel-connect\tok", log)
         self.assertEqual(audit.AUDIT_LOG.stat().st_mode & 0o777, 0o600)
 
+    def test_glance_is_gated_and_renews_the_lease(self):
+        self.assertEqual(self.req("GET", "/api/glance")[0].status, 401)
+        self.assertEqual(self.req("GET", "/api/glance", self.authed(), host=f"evil.example:{self.port}")[0].status, 421)
+        r, body = self.req("GET", "/api/glance", self.authed())
+        self.assertEqual(r.status, 200)
+        self.assertIn("level", json.loads(body))
+        self.assertEqual(self.hub.watch_mode(), "background")
+
+    def test_menubar_actions_are_labelled_in_the_audit_log(self):
+        r, _ = self.req("POST", "/api/action/tunnel-connect", self.post_headers(**{"X-Panel-Client": "menubar"}), body="{}")
+        self.assertEqual(r.status, 200)
+        self.assertIn("\tdemo\ttunnel-connect (menu bar)\tok", audit.AUDIT_LOG.read_text())
+        r, _ = self.req("POST", "/api/action/tunnel-connect", self.post_headers(**{"X-Panel-Client": "evil\tinjected"}), body="{}")
+        self.assertNotIn("injected", audit.AUDIT_LOG.read_text())        # only the exact value counts
+
     def test_refresh_is_a_post_action_with_the_same_gate(self):
         r, _ = self.req("POST", "/api/action/refresh-server", self.post_headers(**{"X-Panel-Token": None}), body="{}")
         self.assertEqual(r.status, 403)                          # read-only, but still CSRF-protected

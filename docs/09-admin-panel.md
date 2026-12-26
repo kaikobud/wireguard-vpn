@@ -21,7 +21,8 @@
 - [9.7 Optional: AdGuard Home and Healthchecks.io logins](#97-optional-adguard-home-and-healthchecksio-logins)
 - [9.8 Start it for real](#98-start-it-for-real)
 - [9.9 What the buttons do on the server](#99-what-the-buttons-do-on-the-server)
-- [9.10 Updates, backups, troubleshooting, uninstall](#910-updates-backups-troubleshooting-uninstall)
+- [9.10 Optional: a menu-bar app](#910-optional-a-menu-bar-app)
+- [9.11 Updates, backups, troubleshooting, uninstall](#911-updates-backups-troubleshooting-uninstall)
 - [Checkpoint](#checkpoint)
 
 ---
@@ -192,16 +193,44 @@ Only one job runs at a time, and every job writes a start and an end line to `pa
 
 *On the reference setup, the monthly check, backup, AdGuard Home update and speed test have been run for real through the panel or its backend. Full-upgrade and reboot have only run in demo mode and the unit tests: not tested on the reference setup. Watch the first real run, and keep [6.4](06-operations.md#64-recovery) at hand.*
 
-## 9.10 Updates, backups, troubleshooting, uninstall
+## 9.10 Optional: a menu-bar app
 
-**Updating:** `git pull`, then rerun `./panel/run.sh --test`. If the agent changed (`git log -p panel/server/vpnpanel-agent`), install it again as in 9.5 and take a backup. If you change `server/monthly-check.sh`, change [panel/vpnpanel/monthly.py](../panel/vpnpanel/monthly.py) to match and run `--parity`.
+Instead of starting `run.sh` in a terminal, you can let a small Mac app own the panel. It sits in the menu bar as a glyph of the link (your Mac → the server): **solid green** = all OK, **amber + a number** = warnings, **broken red** = tunnel off, **hollow** = unknown or the panel isn't running. The shape carries the state and the colour only repeats it, so it reads without colour too. Its menu shows the verdict, the link with the RTT and moving packets, each warning (hover it for the exact command behind the check), traffic against your cap, AdGuard, any running job, and a few actions: **Open Panel**, **Connect Tunnel**, **Pause AdGuard for 10 Minutes / Resume**, **Refresh Server Checks**, **Start at Login**, **Quit**.
+
+It needs Apple's Swift compiler, which comes with Xcode or the Command Line Tools (`xcode-select --install`). There's no Xcode project and no third-party code.
+
+```bash
+./panel/macapp/build.sh --install
+```
+
+**[mac]** Compiles the app, signs it ad hoc (enough to run your own build on Apple silicon; it isn't a Developer ID signature), and moves it to `~/Applications/VPN Panel.app`. It stores the path of `panel/` and of your `python3` inside the app, so run it again if you move the folder or change Python.
+
+```bash
+open ~/Applications/"VPN Panel.app"
+```
+
+**[mac, tunnel on]** Starts the app, and the app starts the panel (the same backend as `run.sh`, in live mode). Click the glyph to see the menu, then **Open Panel** for the full page. Add `--args --demo` to the `open` command for fake data. To have it start when you log in, tick **Start at Login** in its menu (macOS may ask you to approve it under System Settings → General → Login Items).
+
+What's different about it, and why:
+
+- **Only one panel at a time.** The app and `run.sh` share the SSH connection socket, so start one or the other. While the app runs, use **Open Panel** instead of `run.sh`; `run.sh` would stop with "port in use". A second copy of the app notices the first and exits.
+- **Lighter polling when no page is open.** A visible page still gets the full pace from 9.2. With only the menu bar watching, the panel checks the Mac every 10 s, the agent's `live` tier every minute, `status` every 5 minutes and `slow` every 3 hours (its two test queries show up in AdGuard Home's statistics, and the app may run all day). Each request from the app renews a 45-second *lease*; if the app hangs or the Mac sleeps, polling stops by itself.
+- **One verdict.** The menu's "All OK / N warnings" comes from the panel's own check lines, the same ones as the page and `monthly-check.sh`, so the two can't disagree.
+- **Same security gate.** The app creates the sign-in token and hands it to the panel on its standard input, not as a command-line argument or environment variable (`ps` can show both). That pipe also works as a lifeline: if the app quits or crashes, the panel sees the pipe close and stops, so nothing is left holding the port or the SSH connection. Its actions appear in `panel/audit.log` with "(menu bar)".
+
+If the menu says **Panel stopped**, choose **Open Backend Log** (it opens `panel/.run/menubar.log`), fix what it names, then **Restart Backend**.
+
+## 9.11 Updates, backups, troubleshooting, uninstall
+
+**Updating:** `git pull`, then rerun `./panel/run.sh --test` (and `./panel/macapp/build.sh --install` if you use the menu-bar app: quit it first). If the agent changed (`git log -p panel/server/vpnpanel-agent`), install it again as in 9.5 and take a backup. If you change `server/monthly-check.sh`, change [panel/vpnpanel/monthly.py](../panel/vpnpanel/monthly.py) to match and run `--parity`.
 
 **Backups:** the agent is in `server/backup.sh` (9.5). On the Mac, nothing needs backing up: the panel keeps only its audit log and speed-test history in `panel/`.
 
 | Symptom | Likely cause | Fix |
 |---|---|---|
 | `Python >= 3.11 needed` | macOS's own Python is older | `brew install python`, or run with `PYTHON=/opt/homebrew/bin/python3 ./panel/run.sh` |
-| `Port 8765 is in use` | The panel is already running | `lsof -nP -iTCP:8765 -sTCP:LISTEN`, or start with `--port 8766` |
+| `Port 8765 is in use` | The panel is already running, in a terminal or in the menu-bar app (9.10) | `lsof -nP -iTCP:8765 -sTCP:LISTEN`; with the app running, use its **Open Panel** |
+| A page keeps showing "Not signed in" after the app restarted | The page's sign-in belonged to the previous launch | Close the tab and use **Open Panel** |
 | "Not signed in to this panel launch" | The panel restarted, and the old sign-in belonged to the previous launch | Run `./panel/run.sh` again: it opens a new sign-in link |
 | Every server card "stale", SSH failed | Tunnel off, or `ssh vpn` doesn't work non-interactively | Turn the tunnel on; try `ssh -o BatchMode=yes vpn true` in a terminal. The panel retries with backoff |
 | `sudo: a password is required` in the SSH error | Non-root user without passwordless sudo | Log in as root via the `vpn` alias, or give the user passwordless sudo (9.5) |
@@ -211,7 +240,7 @@ Only one job runs at a time, and every job writes a start and an end line to `pa
 
 **Uninstall:**
 
-1. Stop the panel (Ctrl-C).
+1. Stop the panel (Ctrl-C). If you installed the menu-bar app: untick **Start at Login**, **Quit** it, and delete `~/Applications/VPN Panel.app`.
 2. Remove the agent:
 
    ```bash
@@ -228,13 +257,13 @@ Only one job runs at a time, and every job writes a start and an end line to `pa
 
    **[mac]** Deletes both stored secrets.
 
-4. Delete the local files: `panel/audit.log`, `panel/speedtests.jsonl`, `panel/settings.json` and `panel/.run/`.
+4. Delete the local files: `panel/audit.log`, `panel/speedtests.jsonl`, `panel/settings.json`, `panel/.run/` and `panel/macapp/build.noindex/`.
 
 ---
 
 ## Checkpoint
 
-You can see the whole VPN on one page on your Mac: tunnel, server health (the same lines as `monthly-check.sh`), traffic, updates, backups and, if you set them up, AdGuard Home and your alerts. The server gained one read-only, root-owned script and nothing that listens. The panel exists only while `run.sh` runs.
+You can see the whole VPN on one page on your Mac: tunnel, server health (the same lines as `monthly-check.sh`), traffic, updates, backups and, if you set them up, AdGuard Home and your alerts. The server gained one read-only, root-owned script and nothing that listens. The panel exists only while `run.sh` (or the optional menu-bar app) runs.
 
 Prove it:
 

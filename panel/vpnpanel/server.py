@@ -16,6 +16,7 @@ from typing import Any, Callable
 from urllib.parse import parse_qs, urlsplit
 
 from . import adguard, audit, config, security
+from .glance import glance
 from .hub import Hub
 from .jobs import JobError, JobRunner
 from .sources import DemoSource, Source
@@ -200,6 +201,10 @@ class Handler(BaseHTTPRequestHandler):
             return self._json(HTTPStatus.OK, self.server.hub.snapshot())
         if method == "GET" and url.path == "/api/stream":
             return self._stream()
+        if method == "GET" and url.path == "/api/glance":
+            # The menu-bar app's poll. Asking is what keeps the background pace alive (a lease).
+            resumed = self.server.hub.touch_background()
+            return self._json(HTTPStatus.OK, glance(self.server.hub.snapshot(), resumed))
         if method == "GET" and url.path == "/api/adguard/querylog":
             return self._querylog(parse_qs(url.query))
         if method == "POST" and url.path.startswith("/api/action/"):
@@ -290,6 +295,10 @@ class Handler(BaseHTTPRequestHandler):
             result, status = {"ok": False, "kind": e.kind, "detail": e.detail}, HTTPStatus.BAD_GATEWAY
         else:
             status = HTTPStatus.OK if result.get("ok") else HTTPStatus.BAD_GATEWAY
+        # Which UI asked: the menu-bar app says so in a header. Only the exact value is used, so the
+        # header can't put arbitrary text into the audit log.
+        if self.headers.get("X-Panel-Client") == "menubar":
+            label += " (menu bar)"
         audit.record(label, "ok" if result.get("ok") else f"failed: {result.get('detail', '')[:160]}", self.server.source.mode)
         self._json(status, result)
 

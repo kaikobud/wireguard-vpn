@@ -3,6 +3,10 @@
 Design choices:
 - **Polls only while someone is watching.** The browser closes its EventSource when the tab is
   hidden (Page Visibility API), so "no subscribers" = "no polling" = zero load on the server.
+- **Two paces.** A visible tab gets the full pace below. The menu-bar app holds a *lease* instead
+  (renewed by each GET /api/glance) and gets the background pace from config.BG_*: a glance needs
+  the health checks, not sparklines. A lease, not a subscription, because it ends by itself when the
+  app stops asking: a crashed app can't leave the collector polling forever.
 - **One collector, many tabs.** Two open tabs don't double the SSH calls.
 - **Two loops.** The fast loop (2 s) only runs Mac-local commands (scutil, ping, netstat), so a
   slow or hanging SSH call (up to its timeout) can never freeze the live throughput/RTT.
@@ -34,6 +38,17 @@ HISTORY = 60          # points per sparkline: 60 x 2 s = the last 2 minutes
 TIERS = ("live", "status", "slow")
 INTERVAL = {"live": config.SLOW_INTERVAL_S, "status": config.STATUS_INTERVAL_S, "slow": config.SLOW_TIER_INTERVAL_S}
 
+FULL, BACKGROUND = "full", "background"        # who is watching: a visible tab, or only the menu bar
+TIER_INTERVAL = {FULL: INTERVAL,
+                 BACKGROUND: {"live": config.BG_LIVE_S, "status": config.BG_STATUS_S, "slow": config.BG_SLOW_TIER_S}}
+EXIT_IP_INTERVAL = {FULL: config.EXIT_IP_INTERVAL_S, BACKGROUND: config.BG_EXIT_IP_S}
+LOOP_INTERVAL = {
+    "fast": {FULL: config.FAST_INTERVAL_S, BACKGROUND: config.BG_FAST_S},
+    "slow": {FULL: config.SLOW_INTERVAL_S, BACKGROUND: config.BG_SLOW_LOOP_S},
+    "adguard": {FULL: config.AGH_INTERVAL_S, BACKGROUND: config.BG_AGH_S},
+    "healthchecks": {FULL: config.HC_INTERVAL_S, BACKGROUND: config.HC_INTERVAL_S},
+}
+
 
 class Hub:
     def __init__(self, source: Source, clock: Callable[[], float] = time.time) -> None:
@@ -42,7 +57,10 @@ class Hub:
         self._lock = threading.Lock()
         self._cv = threading.Condition()
         self._wake = threading.Event()                  # set by request_refresh: skip the slow loop's sleep
+        self._fast_wake = threading.Event()             # set when a tab appears: leave the background pace now
         self._subs: set[queue.Queue[str]] = set()
+        self._bg_until = 0.0                            # menu-bar lease (clock time), see touch_background
+        self._pace_logged: str | None = "unset"         # last pace written to the log
         # raw state (guarded by _lock)
         self._tunnel = parsers.TunnelStatus("Unknown", None, None)
         self._rtt: float | None = None
@@ -86,8 +104,14 @@ class Hub:
     def subscribe(self) -> queue.Queue[str]:
         q: queue.Queue[str] = queue.Queue(maxsize=8)
         with self._cv:
+            first_tab = not self._subs
             self._subs.add(q)
             self._cv.notify_all()
+        if first_tab:
+            # The loops may be sleeping a background interval (up to 60 s): cut that short so the
+            # page gets 2-second data right away.
+            for ev in (self._fast_wake, self._wake, self._agh_wake):
+                ev.set()
         q.put_nowait(self.snapshot_json())          # render immediately, don't wait for a tick
         return q
 
@@ -95,9 +119,40 @@ class Hub:
         with self._cv:
             self._subs.discard(q)
 
-    def _wait_for_subscribers(self) -> None:
+    def touch_background(self) -> bool:
+        """The menu-bar app is looking: keep collecting at the background pace for BG_LEASE_S more.
+        Returns True if nobody was watching before (Mac just woke, app just started): the snapshot
+        the caller gets now is from before the pause, so it should ask again in a moment."""
         with self._cv:
-            self._cv.wait_for(lambda: bool(self._subs))
+            resumed = self._watch_mode_locked() is None
+            self._bg_until = self.clock() + config.BG_LEASE_S
+            self._cv.notify_all()
+            return resumed
+
+    def watch_mode(self) -> str | None:
+        """FULL if a tab is subscribed, BACKGROUND if only the menu-bar lease is valid, else None."""
+        with self._cv:
+            return self._watch_mode_locked()
+
+    def _watch_mode_locked(self) -> str | None:
+        if self._subs:
+            return FULL
+        return BACKGROUND if self.clock() < self._bg_until else None
+
+    def _wait_for_subscribers(self) -> str:
+        with self._cv:
+            if self._watch_mode_locked() is None:
+                self._note_pace(None)
+            self._cv.wait_for(lambda: self._watch_mode_locked() is not None)
+            mode = self._watch_mode_locked() or FULL
+            self._note_pace(mode)
+            return mode
+
+    def _note_pace(self, mode: str | None) -> None:
+        """One log line per change (called with _cv held), so the log shows when polling ran."""
+        if mode != self._pace_logged:
+            self._pace_logged = mode
+            print(f"[hub] pace: {mode or 'idle (nobody watching, no polling)'}")
 
     def _publish(self) -> None:
         msg = self.snapshot_json()
@@ -109,25 +164,26 @@ class Hub:
                     pass
 
     def start(self) -> None:
-        threading.Thread(target=self._loop, args=(self.tick_fast, config.FAST_INTERVAL_S, None), daemon=True, name="fast").start()
-        threading.Thread(target=self._loop, args=(self.tick_slow, config.SLOW_INTERVAL_S, self._wake), daemon=True, name="slow").start()
-        threading.Thread(target=self._loop, args=(self.tick_agh, config.AGH_INTERVAL_S, self._agh_wake), daemon=True, name="adguard").start()
-        threading.Thread(target=self._loop, args=(self.tick_hc, config.HC_INTERVAL_S, self._hc_wake), daemon=True, name="healthchecks").start()
+        for name, tick, wake in (("fast", self.tick_fast, self._fast_wake), ("slow", self.tick_slow, self._wake),
+                                 ("adguard", self.tick_agh, self._agh_wake), ("healthchecks", self.tick_hc, self._hc_wake)):
+            threading.Thread(target=self._loop, args=(tick, LOOP_INTERVAL[name], wake), daemon=True, name=name).start()
 
-    def _loop(self, tick: Callable[[], None], interval: float, wake: threading.Event | None) -> None:
+    def _loop(self, tick: Callable[[], None], intervals: dict[str, float], wake: threading.Event) -> None:
         while True:
-            self._wait_for_subscribers()
+            mode = self._wait_for_subscribers()
             started = time.monotonic()
             try:
                 tick()
             except Exception as e:                  # never let one bad parse kill the loop
                 print(f"[hub] {tick.__name__} failed: {e!r}")
             self._publish()
-            pause = max(0.2, interval - (time.monotonic() - started))
-            if wake is None:
-                time.sleep(pause)
-            elif wake.wait(pause):
+            pause = max(0.2, intervals[mode] - (time.monotonic() - started))
+            if wake.wait(pause):
                 wake.clear()
+
+    def _pace(self) -> str:
+        """The current pace for interval maths; FULL when nobody watches (direct calls in tests)."""
+        return self.watch_mode() or FULL
 
     def request_refresh(self) -> None:
         """Run the status and slow tiers on the next tick (the Refresh button / ⌘K). Read-only, so
@@ -157,7 +213,7 @@ class Hub:
         rtt = None
         rate: tuple[float, float] | None = None       # None = unknown (first sample, or after a pause)
         prev = self._prev_bytes
-        if prev and now - prev[0] > 3 * config.FAST_INTERVAL_S:
+        if prev and now - prev[0] > 3 * LOOP_INTERVAL["fast"][self._pace()]:
             prev = None      # after a pause (hidden tab) a rate over the whole gap would be a stale average
         if tun.connected and tun.interface:
             rtt = parsers.parse_ping_ms(self.source.run("ping_server").stdout)
@@ -191,18 +247,20 @@ class Hub:
             self._wake.set()
             self._agh_wake.set()
 
-    def _due(self, now: float) -> list[str]:
-        return [t for t in TIERS if t in self._force or self._env[t] is None or now - self._at[t] >= INTERVAL[t] - 1]
+    def _due(self, now: float, pace: str = FULL) -> list[str]:
+        iv = TIER_INTERVAL[pace]
+        return [t for t in TIERS if t in self._force or self._env[t] is None or now - self._at[t] >= iv[t] - 1]
 
     def tick_slow(self) -> None:
         now = self.clock()
         backups, age_key = self.source.backups(), self.source.age_key_present()
+        pace = self._pace()
         with self._lock:
             self._backups, self._age_key, self._files_read = backups, age_key, True
             connected = self._tunnel.connected
             do_ssh = connected and now >= self._ssh_next
-            tiers = self._due(now) if do_ssh else []
-            do_ip = connected and now - self._exit_ip_at >= config.EXIT_IP_INTERVAL_S
+            tiers = self._due(now, pace) if do_ssh else []
+            do_ip = connected and now - self._exit_ip_at >= EXIT_IP_INTERVAL[pace]
             do_age = self._age_version is None or "slow" in tiers
         if do_age:
             r = self.source.run("age_version")
@@ -343,6 +401,8 @@ class Hub:
     # -- public view --------------------------------------------------------------------------
     def snapshot(self) -> dict[str, Any]:
         now = self.clock()
+        watch = self.watch_mode()          # read before _lock: never hold both locks at once
+        pace = watch or FULL
         with self._lock:
             t = self._tunnel
             newest = max(self._backups, key=lambda b: b[1]) if self._backups else None
@@ -361,6 +421,7 @@ class Hub:
                 backups=list(self._backups), age_key=self._age_key, age_version=self._age_version, now=now))
             s: dict[str, Any] = {
                 "mode": self.source.mode,
+                "watch": watch,    # full / background / None: which pace the collector runs at
                 "ready": self._ready,           # False = nothing measured yet; the page keeps its booting look
                 "now": now,
                 "tunnel": {"state": t.state, "connected": t.connected, "interface": t.interface,
@@ -386,7 +447,7 @@ class Hub:
                     "slow": slow,
                     "at": {k: (v or None) for k, v in self._at.items()},
                     "took_ms": {k: (e.took_ms if e else None) for k, e in self._env.items()},
-                    "next": {k: (max(0, round(self._at[k] + INTERVAL[k] - now)) if self._at[k] else None) for k in TIERS},
+                    "next": {k: (max(0, round(self._at[k] + TIER_INTERVAL[pace][k] - now)) if self._at[k] else None) for k in TIERS},
                 },
                 "header": monthly.header(self._env["status"]),
                 "adguard": self._agh_view(now),

@@ -24,6 +24,19 @@ SSH master connection and logs out of AdGuard Home. Extra flags: `--port N`, `--
 Needs Python ≥ 3.11 (`brew install python`, or set `PYTHON=/path/to/python3`). There's no venv and
 nothing to `pip install`: the panel uses only the standard library (see "Why the standard library" below).
 
+### Or as a menu-bar app
+
+```bash
+./panel/macapp/build.sh --install     # compile (swiftc, no Xcode project) and move to ~/Applications
+open ~/Applications/"VPN Panel.app"   # add --args --demo for fake data
+```
+
+The app starts the same backend (`run.sh --managed`) and lives in the menu bar as a glyph of the
+link whose shape and colour show the verdict. Its menu has the verdict, the link with RTT and packets,
+the warnings (with the exact command as a tooltip), traffic, AdGuard, any running job, and actions:
+Open Panel, Connect Tunnel, Pause AdGuard 10 min / Resume, Refresh Server Checks, Start at Login,
+Open Backend Log, Quit (stops the backend). Setup walkthrough: [Part 9.10](../docs/09-admin-panel.md#910-optional-a-menu-bar-app).
+
 ### Settings
 
 The defaults match the guide: tunnel `wg-vpn` in the WireGuard app, SSH alias `vpn`, server `10.8.0.1`.
@@ -92,6 +105,13 @@ installed in [Part 9](../docs/09-admin-panel.md). `server/backup.sh` includes it
   *same* parsers, so `--demo` exercises the whole pipeline. It can also simulate a tunnel drop, warnings,
   an upgrade, a reboot or a speed test.
 - **Frontend** ([static/](static/)): plain HTML/CSS/ES modules, no build step, no CDN, no framework.
+- **Menu-bar app** ([macapp/](macapp/)): Swift (AppKit + a SwiftUI header), no dependencies. It owns the backend
+  process and polls `GET /api/glance` every 10 s: a ~1 KB view built by [glance.py](vpnpanel/glance.py) from the same
+  snapshot, so the menu bar and the page can never disagree. **Two paces:** a visible tab gets the full pace
+  above; the menu bar holds a 45 s *lease*, renewed by each glance, that runs the background pace (Mac facts
+  10 s, `live` 60 s, `status` 5 min, `slow` 3 h, AdGuard 60 s, exit IP 30 min). A lease and not a subscription,
+  because it ends by itself: a hung or sleeping app stops the polling without saying goodbye. The log shows
+  each change (`[hub] pace: background`).
 
 ### Why the standard library
 
@@ -114,6 +134,15 @@ The panel effectively **is root on the server**, so it's built like one:
 | Locking yourself out | AdGuard and Healthchecks stop calling after a rejected login or key until you press Retry (5 bad AdGuard logins = 15 min lockout). No firewall editing in the panel at all |
 | A risky action by accident | Action tiers (below); dialogs name the action on the button, Cancel has focus, and a plan is single-use and expires after 2 min |
 | Forgetting what happened | `audit.log` (mode 600): time, action, result. No output, no secrets |
+
+**The menu-bar app** passes the same gate (cookie on every GET; token header, Origin and JSON on every
+POST; it adds `X-Panel-Client: menubar` so its actions show as "(menu bar)" in `audit.log`). The app
+generates the token (256 bits, `SecRandomCopyBytes`) and writes it to the backend's **stdin**: not
+argv or environment variables (`ps` shows both), not a file. The pipe stays open as a **lifeline**:
+when the app quits *or crashes*, the kernel closes it, the backend reads EOF and stops, so no orphan
+keeps the port and the SSH master. The backend gets a minimal environment (`PATH`, `HOME`, `USER`,
+`LOGNAME`, `TMPDIR`, `SSH_AUTH_SOCK`, `LANG`), its output goes to `.run/menubar.log` (600), and its
+URLSession has no cookie store, no cache and no proxy. Only one instance runs at a time.
 
 A separate SSH key restricted to the agent (`command=` in `authorized_keys`) was considered and
 **declined**. It would only protect against bugs in the panel, not against malware on the Mac,
@@ -143,7 +172,8 @@ success/failure message at the end.
 | `settings.json` | optional local settings (gitignored), see "Settings" |
 | `audit.log` | local audit trail (gitignored, mode 600) |
 | `speedtests.jsonl` | speed test history, numbers only (gitignored, mode 600) |
-| `.run/` | SSH control socket (mode 700) |
+| `macapp/` | the menu-bar app: `Sources/*.swift`, `build.sh` (output in `macapp/build.noindex/`, gitignored; `--install` moves it to `~/Applications`) |
+| `.run/` | SSH control socket, `menubar.log` (mode 700) |
 
 ### Adding something
 
@@ -156,7 +186,9 @@ success/failure message at the end.
 
 | Symptom | Look at |
 |---|---|
-| "Port 8765 is in use" | the panel is already running: `lsof -nP -iTCP:8765 -sTCP:LISTEN` |
+| "Port 8765 is in use" | the panel is already running (terminal or the menu-bar app; only one at a time, they share the SSH socket): `lsof -nP -iTCP:8765 -sTCP:LISTEN` |
+| Menu bar says "Panel stopped" | **Open Backend Log** in its menu (`panel/.run/menubar.log`); fix, then **Restart Backend** |
+| A tab keeps logging `GET /api/stream -> 401` | a tab from an earlier launch with an old cookie: close it and use **Open Panel** |
 | "Not signed in to this panel launch" | the panel restarted and the old cookie is from the previous launch: run `./panel/run.sh` again |
 | Every server card "stale", SSH failed | is the tunnel up? `ssh vpn true` in a terminal; the panel retries with backoff |
 | AdGuard/Alerts card asks for a login or key | run the Keychain command it shows, then Retry |

@@ -22,12 +22,25 @@ cookie and redirects to `/`, so it doesn't stay in the address bar.
 from __future__ import annotations
 
 import hmac
+import re
 import secrets
 from http.cookies import CookieError, SimpleCookie
 
 
 def new_token() -> str:
     return secrets.token_urlsafe(32)        # 256 bits
+
+
+TOKEN_RE = re.compile(r"[A-Za-z0-9_-]{43,128}")      # token_urlsafe(32) is 43 chars
+
+
+def read_managed_token(line: str) -> str:
+    """The menu-bar app hands over its token on stdin (see __main__ --managed). Refuse anything
+    that isn't a long URL-safe string, so a broken parent can't start a panel with a weak token."""
+    tok = line.strip()
+    if not TOKEN_RE.fullmatch(tok):
+        raise ValueError("token on stdin must be 43-128 URL-safe characters")
+    return tok
 
 
 def allowed_hosts(port: int) -> frozenset[str]:
